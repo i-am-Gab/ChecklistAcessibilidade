@@ -1,12 +1,14 @@
 import { ChevronDown, Image, Settings } from "lucide-react";
 import { useId, useState } from "react";
-import type {
-  ChecklistCategory,
-  ChecklistItem,
+import {
+  checklistResults,
+  type ChecklistResult,
+  type ChecklistCategory,
+  type ChecklistItem,
 } from "../../../../mocks/checklists.mock";
 import type { CamadaId } from "../../checklist.config";
 import styles from "./ChecklistCategorySection.module.css";
-import { calculateProgress } from "../../checklist.utils";
+import { calculateProgress, reviewSummary } from "../../checklist.utils";
 import { getCategory } from "../../../../data/categories";
 
 type ChecklistCategorySectionProps = {
@@ -14,9 +16,8 @@ type ChecklistCategorySectionProps = {
   categoryItems: ChecklistItem[];
   layerId: CamadaId;
   imageUrls?: Record<string | number, string>;
-  onToggleCategory: (category: ChecklistCategory) => void;
-  onToggleItem: (itemId: number) => void;
-  onToggleSubItem: (itemId: number, subItemId: string) => void;
+  correctionsOnly: boolean;
+  onResult: (itemId: number, result: ChecklistResult, subItemId?: string) => void;
   onOpenVariations?: (
     type: "Visualização" | "Busca",
   ) => void;
@@ -31,20 +32,15 @@ export default function ChecklistCategorySection({
   categoryItems,
   layerId,
   imageUrls = {},
-  onToggleCategory,
-  onToggleItem,
-  onToggleSubItem,
+  correctionsOnly,
+  onResult,
   onOpenVariations,
   renderTextWithColorIndicator,
 }: ChecklistCategorySectionProps) {
   const [expanded, setExpanded] = useState(true);
   const sectionId = useId();
-  const categoryCompleted = categoryItems.filter(
-    (item) => item.checked,
-  ).length;
-
-  const categoryTotal = categoryItems.length;
-  const leafProgress = calculateProgress(categoryItems);
+  const progress = calculateProgress(categoryItems);
+  if (correctionsOnly && !progress.corrections) return null;
 
   const categoryName = getCategory(category).nome;
   const categoryImageKey = `categoria-${category}`;
@@ -53,19 +49,9 @@ export default function ChecklistCategorySection({
     <section className={styles.categoryCard}>
       <div className={styles.categorySummary}>
         <div className={styles.categorySummaryContent}>
-          <input
-            type="checkbox"
-            checked={leafProgress.totalItems > 0 && leafProgress.completedItems === leafProgress.totalItems}
-            ref={(input) => { if (input) input.indeterminate = leafProgress.completedItems > 0 && leafProgress.completedItems < leafProgress.totalItems; }}
-            aria-label={`Marcar todos os itens de ${categoryName}`}
-            onChange={() => onToggleCategory(category)}
-            onClick={(e) => e.stopPropagation()}
-            className={styles.checkbox}
-          />
-
           <h2 className={styles.categoryTitle}>
             <button type="button" className={styles.categoryToggle} aria-expanded={expanded} aria-controls={`${sectionId}-items`} onClick={() => setExpanded((value) => !value)}>
-              {categoryName} <span className={styles.categoryCounter}>({categoryCompleted}/{categoryTotal})</span>
+              {categoryName} <span className={styles.categoryCounter}>{reviewSummary(progress)}</span>
               <ChevronDown className={`${styles.chevron} ${expanded ? styles.chevronExpanded : ""}`} aria-hidden="true" />
             </button>
           </h2>
@@ -126,123 +112,85 @@ export default function ChecklistCategorySection({
       </div>
 
       <div id={`${sectionId}-items`} hidden={!expanded} className={styles.itemsWrapper}>
-        {categoryItems.map((item) => (
-          <div
-            key={item.id}
-            className={`${styles.itemCard} ${
-              item.checked
-                ? styles.itemCardChecked
-                : styles.itemCardUnchecked
-            }`}
-          >
-            <div className={styles.itemLabel}>
-              <input
-                type="checkbox"
-                checked={item.checked}
-                ref={(input) => {
-                  if (input) {
-                    input.indeterminate = !!item.subItems?.some((subItem) => subItem.checked)
-                      && !item.subItems.every((subItem) => subItem.checked);
-                  }
-                }}
-                onChange={() => onToggleItem(item.id)}
-                className={styles.checkbox}
-                id={`${sectionId}-item-${item.id}`}
-                aria-describedby={item.description ? `${sectionId}-description-${item.id}` : undefined}
-              />
+        {categoryItems.map(item => {
+          const summary = calculateProgress([item]);
+          if (correctionsOnly && !summary.corrections) return null;
+          return (
+            <div key={item.id} className={styles.itemCard}>
+              <div className={styles.itemLabel}>
+                <div className={styles.itemContent}>
+                  <div className={styles.itemHeader}>
+                    <h3 className={styles.itemTitle}>
+                      {renderTextWithColorIndicator(item.text, item.colorIndicator)}
+                    </h3>
 
-              <div className={styles.itemContent}>
-                <div className={styles.itemHeader}>
-                  <label htmlFor={`${sectionId}-item-${item.id}`}
-                    className={`${styles.itemTitle} ${
-                      item.checked ? styles.itemTitleChecked : ""
-                    }`}
-                  >
-                    {layerId === 3
-                      ? renderTextWithColorIndicator(
-                          item.text,
-                          item.colorIndicator,
-                        )
-                      : item.text}
-                  </label>
+                    {layerId === 3 && imageUrls[item.id] && (
+                      <a
+                        href={imageUrls[item.id]}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(e) => e.stopPropagation()}
+                        className={styles.itemPrintButton}
+                        aria-label={`Ver Print de ${item.text} (abre em nova aba)`}
+                      >
+                        <Image className={styles.itemPrintIcon} aria-hidden="true" />
+                        <span className={styles.desktopOnly}>
+                          Ver Print
+                        </span>
+                      </a>
+                    )}
+                  </div>
 
-                  {layerId === 3 && imageUrls[item.id] && (
-                    <a
-                      href={imageUrls[item.id]}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={(e) => e.stopPropagation()}
-                      className={styles.itemPrintButton}
-                      aria-label={`Ver Print de ${item.text} (abre em nova aba)`}
-                    >
-                      <Image className={styles.itemPrintIcon} aria-hidden="true" />
-                      <span className={styles.desktopOnly}>
-                        Ver Print
-                      </span>
-                    </a>
+                  {item.description && (
+                    <div id={`${sectionId}-description-${item.id}`} className={styles.itemDescription}>
+                      {item.description}
+                    </div>
+                  )}
+
+                  {item.subItems?.length ? (
+                    <>
+                      <p className={styles.categoryCounter}>{reviewSummary(summary)}</p>
+                      <div className={styles.subItemsWrapper}>
+                        {item.subItems.filter(sub => !correctionsOnly || sub.result === "Precisa de correção").map(sub => (
+                          <div key={sub.id} className={styles.subItemCard}>
+                            <div className={styles.subItemContent}>
+                              <div className={styles.subItemTitle}>{renderTextWithColorIndicator(sub.text, sub.colorIndicator)}</div>
+                              {sub.description && <div id={`${sectionId}-sub-${sub.id}`} className={styles.subItemDescription}>{sub.description}</div>}
+                              <ResultSelect name={`${item.text} — ${sub.text}`} result={sub.result}
+                                descriptionId={sub.description ? `${sectionId}-sub-${sub.id}` : undefined}
+                                onChange={result => onResult(item.id, result, sub.id)} />
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </>
+                  ) : (
+                    <ResultSelect name={item.text} result={item.result}
+                      descriptionId={item.description ? `${sectionId}-description-${item.id}` : undefined}
+                      onChange={result => onResult(item.id, result)} />
                   )}
                 </div>
-
-                {item.description && (
-                  <div id={`${sectionId}-description-${item.id}`} className={styles.itemDescription}>
-                    {item.description}
-                  </div>
-                )}
-
-                {item.subItems && (
-                  <div className={styles.subItemsWrapper}>
-                    {item.subItems.map((subItem) => (
-                      <div
-                        key={subItem.id}
-                        className={`${styles.subItemCard} ${
-                          subItem.checked
-                            ? styles.subItemCardChecked
-                            : styles.subItemCardUnchecked
-                        }`}
-                      >
-                        <label className={styles.subItemLabel}>
-                          <input
-                            type="checkbox"
-                            aria-labelledby={`${sectionId}-subitem-${subItem.id}`}
-                            aria-describedby={subItem.description ? `${sectionId}-subdescricao-${subItem.id}` : undefined}
-                            checked={subItem.checked}
-                            onChange={() =>
-                              onToggleSubItem(item.id, subItem.id)
-                            }
-                            className={styles.checkbox}
-                          />
-
-                          <div className={styles.subItemContent}>
-                            <div
-                              id={`${sectionId}-subitem-${subItem.id}`}
-                              className={`${styles.subItemTitle} ${
-                                subItem.checked
-                                  ? styles.subItemTitleChecked
-                                  : ""
-                              }`}
-                            >
-                              {renderTextWithColorIndicator(
-                                subItem.text,
-                                subItem.colorIndicator,
-                              )}
-                            </div>
-
-                            {subItem.description && (
-                              <div id={`${sectionId}-subdescricao-${subItem.id}`} className={styles.subItemDescription}>
-                                {subItem.description}
-                              </div>
-                            )}
-                          </div>
-                        </label>
-                      </div>
-                    ))}
-                  </div>
-                )}
               </div>
             </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
     </section>
+  );
+}
+
+function ResultSelect({ name, result, descriptionId, onChange }: {
+  name: string;
+  result: ChecklistResult;
+  descriptionId?: string;
+  onChange: (result: ChecklistResult) => void;
+}) {
+  return (
+    <label className={styles.resultLabel}>
+      Resultado<span className="sr-only"> de {name}</span>
+      <select data-result={result} value={result} aria-describedby={descriptionId} onChange={event => onChange(event.target.value as ChecklistResult)}>
+        {checklistResults.map(option => <option key={option}>{option}</option>)}
+      </select>
+    </label>
   );
 }

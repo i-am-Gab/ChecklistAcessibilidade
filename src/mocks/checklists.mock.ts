@@ -1,12 +1,15 @@
 import type { CategoryId } from "../data/categories";
 
+export const checklistResults = ["Não avaliado", "Atende", "Precisa de correção", "Não se aplica"] as const;
+export type ChecklistResult = (typeof checklistResults)[number];
+
 export type ChecklistCategory = CategoryId;
 
 export interface ChecklistSubItem {
   id: string;
   text: string;
   description?: string;
-  checked: boolean;
+  result: ChecklistResult;
   imagemUrl?: string;
   colorIndicator?: string;
 }
@@ -16,7 +19,7 @@ export interface ChecklistItem {
   text: string;
   description?: string;
   category: ChecklistCategory;
-  checked: boolean;
+  result: ChecklistResult;
   subItems?: ChecklistSubItem[];
   imagemUrl?: string;
   colorIndicator?: string;
@@ -80,7 +83,7 @@ export const getTelaBuscaItems = (
       description:
         "A ordem interna do foco deve seguir rigorosamente a ordem de apresentação dos elementos interativos dentro do grupo.",
       category: "tela-busca",
-      checked: false,
+      result: "Não avaliado",
     },
     {
       id: 25,
@@ -89,7 +92,7 @@ export const getTelaBuscaItems = (
       description:
         "A ordem interna do foco deve seguir a ordem de apresentação dos elementos interativos dentro do grupo.",
       category: "tela-busca",
-      checked: false,
+      result: "Não avaliado",
     },
     {
       id: 26,
@@ -98,7 +101,7 @@ export const getTelaBuscaItems = (
       description:
         "A ordem interna do foco deve contemplar:\n Campo de entrada de texto para pesquisa;\n Botão de ação associado à busca (ex.: ícone de lupa), quando aplicável;\n Botão de abertura da seção secundária de busca.",
       category: "tela-busca",
-      checked: false,
+      result: "Não avaliado",
     },
     {
       id: 27,
@@ -107,7 +110,7 @@ export const getTelaBuscaItems = (
       description:
         "A ordem interna do foco deve contemplar todos os campos internos da seção na ordem em que são apresentados.",
       category: "tela-busca",
-      checked: false,
+      result: "Não avaliado",
     },
     {
       id: 28,
@@ -116,7 +119,7 @@ export const getTelaBuscaItems = (
       description:
         "A ordem interna do foco deve navegar pelos botões de remoção de filtro 'X' de cada uma das opções exibidas no momento.",
       category: "tela-busca",
-      checked: false,
+      result: "Não avaliado",
     },
   ];
 
@@ -129,20 +132,20 @@ export const getTelaBuscaItems = (
             colorIndicator: "#ffc107",
             description: "",
             category: "tela-busca",
-            checked: false,
+            result: "Não avaliado",
             subItems: [
               {
                 id: "29-1",
                 text: "Área de ordenação de colunas e resultados",
                 description:
                   "O foco visível deve navegar por todas as colunas que possuem a opção de ordenação (↑ ou ↓).",
-                checked: false,
+                result: "Não avaliado",
               },
               {
                 id: "29-2",
                 text: "Área de resultados da busca",
                 description: "",
-                checked: false,
+                result: "Não avaliado",
               },
             ],
           },
@@ -155,7 +158,7 @@ export const getTelaBuscaItems = (
             description:
               "O foco visível deve percorrer a lista de cards de informações, respeitando a ordem visual de apresentação.",
             category: "tela-busca",
-            checked: false,
+            result: "Não avaliado",
           },
           {
             id: 31,
@@ -164,7 +167,7 @@ export const getTelaBuscaItems = (
             description:
               "O foco visível deve navegar por todos os elementos interativos dentro de cada card de informação, incluindo botões de ação e links.",
             category: "tela-busca",
-            checked: false,
+            result: "Não avaliado",
           },
         ];
 
@@ -176,7 +179,7 @@ export const getTelaBuscaItems = (
       description:
         "O foco visível deve navegar pelos botões de avançar na paginação (>) e, quando disponível, voltar na paginação (<).",
       category: "tela-busca",
-      checked: false,
+      result: "Não avaliado",
     },
     {
       id: 33,
@@ -185,7 +188,7 @@ export const getTelaBuscaItems = (
       description:
         "Nessa área, deve existir apenas um elemento interativo, correspondente ao link externo do IMA.",
       category: "tela-busca",
-      checked: false,
+      result: "Não avaliado",
     },
   ];
 
@@ -203,7 +206,7 @@ export const getTelaVisualizacaoItems = (
       description:
         "A ordem interna do foco deve seguir rigorosamente a ordem de apresentação dos elementos interativos dentro do grupo.",
       category: "tela-visualizacao",
-      checked: false,
+      result: "Não avaliado",
     },
     {
       id: 44,
@@ -212,7 +215,7 @@ export const getTelaVisualizacaoItems = (
       description:
         "Após a conclusão da navegação pelo cabeçalho, o foco deve avançar para o elemento de navegação de retorno à página inicial (ex.: botão ou link “Inicial”) e logo após acessar o botão “Editar”.",
       category: "tela-visualizacao",
-      checked: false,
+      result: "Não avaliado",
     },
   ];
 
@@ -226,7 +229,7 @@ export const getTelaVisualizacaoItems = (
             description:
               "O foco visível deve percorrer os elementos interativos da seção de formulário, respeitando a ordem lógica e visual de apresentação.",
             category: "tela-visualizacao",
-            checked: false,
+            result: "Não avaliado",
             subItems: [
               {
                 id: "45-1",
@@ -234,7 +237,7 @@ export const getTelaVisualizacaoItems = (
                 description:
                   "O primeiro elemento focável deve ser o componente de acordeon, responsável por expandir e colapsar a seção correspondente.",
                 colorIndicator: "#2196f3",
-                checked: false,
+                result: "Não avaliado",
               },
               {
                 id: "45-2",
@@ -242,7 +245,7 @@ export const getTelaVisualizacaoItems = (
                 description:
                   "O foco visível deve avançar para os elementos interativos internos da seção, respeitando rigorosamente a ordem em que são apresentados visualmente.",
                 colorIndicator: "#9c27b0",
-                checked: false,
+                result: "Não avaliado",
               },
             ],
           },
@@ -255,7 +258,7 @@ export const getTelaVisualizacaoItems = (
             description:
               "O foco deve percorrer todas as abas de navegação disponíveis, respeitando a ordem visual de apresentação.",
             category: "tela-visualizacao",
-            checked: false,
+            result: "Não avaliado",
           },
           {
             id: 47,
@@ -264,7 +267,7 @@ export const getTelaVisualizacaoItems = (
             description:
               "O foco visível deve percorrer a seção de cards de informações.",
             category: "tela-visualizacao",
-            checked: false,
+            result: "Não avaliado",
             subItems: [
               {
                 id: "47-1",
@@ -272,7 +275,7 @@ export const getTelaVisualizacaoItems = (
                 description:
                   "O primeiro elemento focável deve ser o componente de acordeon, responsável por expandir e colapsar a seção correspondente.",
                 colorIndicator: "#9c27b0",
-                checked: false,
+                result: "Não avaliado",
               },
               {
                 id: "47-2",
@@ -280,7 +283,7 @@ export const getTelaVisualizacaoItems = (
                 description:
                   "O foco visível deve avançar para os elementos interativos internos do acordeon.",
                 colorIndicator: "#2196f3",
-                checked: false,
+                result: "Não avaliado",
               },
               {
                 id: "47-3",
@@ -288,7 +291,7 @@ export const getTelaVisualizacaoItems = (
                 description:
                   "O foco deve percorrer todos os elementos interativos dentro dos cards de informação.",
                 colorIndicator: "#00bcd4",
-                checked: false,
+                result: "Não avaliado",
               },
               {
                 id: "47-4",
@@ -296,7 +299,7 @@ export const getTelaVisualizacaoItems = (
                 description:
                   "Se houver paginação, o foco deve navegar pelos controles de paginação.",
                 colorIndicator: "#880e4f",
-                checked: false,
+                result: "Não avaliado",
               },
             ],
           },
@@ -306,25 +309,25 @@ export const getTelaVisualizacaoItems = (
             description:
               "Deve-se seguir ordem semelhante ao elemento acima, com exceção das navegações dos elementos:\n O restante dos elementos presentes na tela seguem os padrões mencionados no início deste tópico.",
             category: "tela-visualizacao",
-            checked: false,
+            result: "Não avaliado",
             subItems: [
               {
                 id: "58-1",
                 text: "Seção colapsável (Azul)",
                 colorIndicator: "#2196f3",
-                checked: false,
+                result: "Não avaliado",
               },
               {
                 id: "58-2",
                 text: "Elementos internos da seção (Roxo)",
                 colorIndicator: "#9c27b0",
-                checked: false,
+                result: "Não avaliado",
               },
               {
                 id: "58-3",
                 text: "Card de Informações e seus elementos internos (Verde-Água)",
                 colorIndicator: "#00bcd4",
-                checked: false,
+                result: "Não avaliado",
               },
             ],
           },
@@ -338,7 +341,7 @@ export const getTelaVisualizacaoItems = (
       description:
         "O foco visível deve alcançar, como penúltimo elemento focável da página, o botão de ação principal.",
       category: "tela-visualizacao",
-      checked: false,
+      result: "Não avaliado",
     },
     {
       id: 49,
@@ -347,7 +350,7 @@ export const getTelaVisualizacaoItems = (
       description:
         "Nessa área, deve existir apenas um elemento interativo, correspondente ao link externo do IMA.",
       category: "tela-visualizacao",
-      checked: false,
+      result: "Não avaliado",
     },
   ];
 
@@ -359,55 +362,55 @@ export const getChecklistCamada03BaseItems = (): ChecklistItem[] => [
     id: 1,
     text: "Todo elemento focável exibe indicador de foco visível ao receber foco por teclado.",
     category: "requisitos-tecnicos",
-    checked: false,
+    result: "Não avaliado",
   },
   {
     id: 2,
     text: "O indicador de foco possui espessura mínima de 2px CSS, conforme ABNT NBR 17225.",
     category: "requisitos-tecnicos",
-    checked: false,
+    result: "Não avaliado",
   },
   {
     id: 3,
     text: "O indicador de foco envolve ou delimita claramente o perímetro do elemento focável.",
     category: "requisitos-tecnicos",
-    checked: false,
+    result: "Não avaliado",
   },
   {
     id: 4,
     text: "O indicador de foco apresenta contraste mínimo de 3:1 em relação às cores adjacentes.",
     category: "requisitos-tecnicos",
-    checked: false,
+    result: "Não avaliado",
   },
   {
     id: 5,
     text: "O foco não depende exclusivamente de mudança sutil de cor, sombra leve ou animação imperceptível.",
     category: "requisitos-tecnicos",
-    checked: false,
+    result: "Não avaliado",
   },
   {
     id: 6,
     text: "O foco padrão do navegador não foi removido sem substituição equivalente ou superior.",
     category: "requisitos-tecnicos",
-    checked: false,
+    result: "Não avaliado",
   },
   {
     id: 7,
     text: "O foco permanece totalmente visível, não sendo cortado por overflow: hidden, encoberto por animações, ocultado por sombras internas ou limitado por bordas de contêineres.",
     category: "requisitos-tecnicos",
-    checked: false,
+    result: "Não avaliado",
   },
   {
     id: 8,
     text: "O indicador de foco é perceptível em áreas claras, áreas escuras, cabeçalhos, rodapés, menus e barras laterais.",
     category: "requisitos-tecnicos",
-    checked: false,
+    result: "Não avaliado",
   },
   {
     id: 9,
     text: "Todos os tipos de elementos interativos apresentam foco visível: links, botões, campos de formulário, controles customizados e componentes dinâmicos.",
     category: "requisitos-tecnicos",
-    checked: false,
+    result: "Não avaliado",
   },
 
   {
@@ -417,7 +420,7 @@ export const getChecklistCamada03BaseItems = (): ChecklistItem[] => [
     description:
       "A ordem interna do foco deve seguir rigorosamente a ordem de apresentação dos elementos interativos dentro do grupo.",
     category: "tela-principal",
-    checked: false,
+    result: "Não avaliado",
   },
   {
     id: 11,
@@ -425,7 +428,7 @@ export const getChecklistCamada03BaseItems = (): ChecklistItem[] => [
     category: "tela-principal",
     description:
       "Quando acionado o botão de cadastros, o foco visível deve seguir as orientações abaixo:",
-    checked: false,
+    result: "Não avaliado",
     subItems: [
       {
         id: "11-1",
@@ -433,7 +436,7 @@ export const getChecklistCamada03BaseItems = (): ChecklistItem[] => [
         description:
           "O primeiro elemento focável do sub-menu deve ser o componente de acordeon responsável por expandir e colapsar a seção correspondente.",
         colorIndicator: "#ffc107",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: "11-2",
@@ -441,7 +444,7 @@ export const getChecklistCamada03BaseItems = (): ChecklistItem[] => [
         description:
           "A navegação deve ocorrer sequencialmente dentro de cada uma das seções, percorrendo todas as opções disponíveis antes de avançar para a próxima seção.",
         colorIndicator: "#9c27b0",
-        checked: false,
+        result: "Não avaliado",
       },
     ],
   },
@@ -452,7 +455,7 @@ export const getChecklistCamada03BaseItems = (): ChecklistItem[] => [
     description:
       "A navegação interna deve respeitar a ordem visual dos componentes apresentados nessa área.",
     category: "tela-principal",
-    checked: false,
+    result: "Não avaliado",
   },
   {
     id: 13,
@@ -461,7 +464,7 @@ export const getChecklistCamada03BaseItems = (): ChecklistItem[] => [
     description:
       "A navegação deve ocorrer por seções, como no exemplo abaixo:\n 1 - Todas as opções da seção Geral;\n 2- Em seguida, todas as opções da seção Animal;\n 3- Por fim, todas as opções da seção Vegetal.",
     category: "tela-principal",
-    checked: false,
+    result: "Não avaliado",
   },
   {
     id: 14,
@@ -470,7 +473,7 @@ export const getChecklistCamada03BaseItems = (): ChecklistItem[] => [
     description:
       "A ordem de navegação deve seguir o mesmo princípio adotado para a seção anterior, respeitando a organização por seções e a ordem visual dos elementos interativos.",
     category: "tela-principal",
-    checked: false,
+    result: "Não avaliado",
   },
   {
     id: 15,
@@ -479,7 +482,7 @@ export const getChecklistCamada03BaseItems = (): ChecklistItem[] => [
     description:
       "Nessa área, deve existir apenas um elemento interativo, correspondente ao link externo do IMA.",
     category: "tela-principal",
-    checked: false,
+    result: "Não avaliado",
   },
 
   {
@@ -489,7 +492,7 @@ export const getChecklistCamada03BaseItems = (): ChecklistItem[] => [
     description:
       "A ordem interna do foco deve seguir rigorosamente a ordem de apresentação dos elementos interativos dentro do grupo.",
     category: "tela-notificacoes",
-    checked: false,
+    result: "Não avaliado",
   },
   {
     id: 17,
@@ -498,7 +501,7 @@ export const getChecklistCamada03BaseItems = (): ChecklistItem[] => [
     description:
       "O foco deve avançar para o elemento de navegação de retorno à página inicial (ex.: botão “Inicial”).",
     category: "tela-notificacoes",
-    checked: false,
+    result: "Não avaliado",
   },
   {
     id: 18,
@@ -507,7 +510,7 @@ export const getChecklistCamada03BaseItems = (): ChecklistItem[] => [
     description:
       "A ordem interna do foco deve contemplar:\n Campo de entrada de texto para pesquisa de notificações;\n Botão de ação associado à busca (ex.: ícone de lupa), quando aplicável.",
     category: "tela-notificacoes",
-    checked: false,
+    result: "Não avaliado",
   },
   {
     id: 19,
@@ -516,7 +519,7 @@ export const getChecklistCamada03BaseItems = (): ChecklistItem[] => [
     description:
       "O foco deve avançar para os controles de ação global da lista, incluindo:\n Caixa de seleção “Selecionar todas” as notificações.",
     category: "tela-notificacoes",
-    checked: false,
+    result: "Não avaliado",
   },
   {
     id: 20,
@@ -525,7 +528,7 @@ export const getChecklistCamada03BaseItems = (): ChecklistItem[] => [
     description:
       "O foco deve percorrer a lista de notificações, respeitando a ordem visual de apresentação, item a item. Ex:\n Caixa de seleção da notificação;\n Link ou botão de ação “Visualizar”.",
     category: "tela-notificacoes",
-    checked: false,
+    result: "Não avaliado",
   },
   {
     id: 21,
@@ -534,33 +537,33 @@ export const getChecklistCamada03BaseItems = (): ChecklistItem[] => [
     description:
       "Quando acionado o botão de visualizar, o foco visível deve seguir as orientações abaixo:",
     category: "tela-notificacoes",
-    checked: false,
+    result: "Não avaliado",
     subItems: [
       {
         id: "21-1",
         text: 'Ao abrir o modal, o foco é movido automaticamente para o botão "Fechar"',
         description:
           "O foco visível diretamente no botão “Fechar”, por ser o único elemento interativo disponível nesse contexto.",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: "21-2",
         text: "Durante o modal aberto, o foco permanece restrito ao modal",
         description:
           "Não é possível mover o foco para a interface subjacente.",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: "21-3",
         text: "O modal pode ser fechado por teclado",
         description:
           "O modal deve aceitar a interação com teclado, exemplo: Esc",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: "21-4",
         text: "Ao fechar o modal, o foco retorna ao elemento que acionou sua abertura",
-        checked: false,
+        result: "Não avaliado",
       },
     ],
   },
@@ -571,7 +574,7 @@ export const getChecklistCamada03BaseItems = (): ChecklistItem[] => [
     description:
       "O foco deve avançar para os controles de paginação, respeitando a ordem visual dos elementos, incluindo:\n Informação de quantidade de itens por página;\n Indicador de intervalo de resultados exibidos;\n Botões de navegação entre páginas (anterior e próxima).",
     category: "tela-notificacoes",
-    checked: false,
+    result: "Não avaliado",
   },
   {
     id: 23,
@@ -580,7 +583,7 @@ export const getChecklistCamada03BaseItems = (): ChecklistItem[] => [
     description:
       "Nessa área, deve existir apenas um elemento interativo, correspondente ao link externo do IMA.",
     category: "tela-notificacoes",
-    checked: false,
+    result: "Não avaliado",
   },
 
   {
@@ -590,7 +593,7 @@ export const getChecklistCamada03BaseItems = (): ChecklistItem[] => [
     description:
       "A ordem interna do foco deve seguir rigorosamente a ordem de apresentação dos elementos interativos dentro do grupo.",
     category: "tela-cadastro",
-    checked: false,
+    result: "Não avaliado",
   },
   {
     id: 35,
@@ -599,7 +602,7 @@ export const getChecklistCamada03BaseItems = (): ChecklistItem[] => [
     description:
       "Após a conclusão da navegação pelo cabeçalho, o foco deve avançar para o elemento de navegação de retorno à página inicial (ex.: botão ou link “Inicial”).",
     category: "tela-cadastro",
-    checked: false,
+    result: "Não avaliado",
   },
   {
     id: 36,
@@ -608,7 +611,7 @@ export const getChecklistCamada03BaseItems = (): ChecklistItem[] => [
     description:
       "O foco visível deve percorrer os elementos interativos da seção de formulário da página, respeitando a ordem lógica e visual de apresentação.",
     category: "tela-cadastro",
-    checked: false,
+    result: "Não avaliado",
     subItems: [
       {
         id: "36-1",
@@ -616,7 +619,7 @@ export const getChecklistCamada03BaseItems = (): ChecklistItem[] => [
         description:
           "O primeiro elemento focável deve ser o componente de acordeon, responsável por expandir e colapsar a seção correspondente.",
         colorIndicator: "#2196f3",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: "36-2",
@@ -624,7 +627,7 @@ export const getChecklistCamada03BaseItems = (): ChecklistItem[] => [
         description:
           "Após o acordeon, o foco visível deve avançar para os elementos interativos internos da seção, respeitando rigorosamente a ordem em que são apresentados visualmente na interface.",
         colorIndicator: "#9c27b0",
-        checked: false,
+        result: "Não avaliado",
       },
     ],
   },
@@ -635,7 +638,7 @@ export const getChecklistCamada03BaseItems = (): ChecklistItem[] => [
     description:
       "O foco visível deve alcançar, como penúltimo elemento focável da página, o botão “Adicionar”, localizado na seção Laranja.",
     category: "tela-cadastro",
-    checked: false,
+    result: "Não avaliado",
   },
   {
     id: 38,
@@ -644,7 +647,7 @@ export const getChecklistCamada03BaseItems = (): ChecklistItem[] => [
     description:
       "Nessa área, deve existir apenas um elemento interativo, correspondente ao link externo do IMA.",
     category: "tela-cadastro",
-    checked: false,
+    result: "Não avaliado",
   },
 
   {
@@ -654,7 +657,7 @@ export const getChecklistCamada03BaseItems = (): ChecklistItem[] => [
     description:
       "A ordem interna do foco deve seguir rigorosamente a ordem de apresentação dos elementos interativos dentro do grupo.",
     category: "tela-edicao",
-    checked: false,
+    result: "Não avaliado",
   },
   {
     id: 40,
@@ -663,7 +666,7 @@ export const getChecklistCamada03BaseItems = (): ChecklistItem[] => [
     description:
       "Após a conclusão da navegação pelo cabeçalho, o foco deve avançar para o elemento de navegação de retorno à página inicial (ex.: botão ou link “Inicial”).",
     category: "tela-edicao",
-    checked: false,
+    result: "Não avaliado",
   },
   {
     id: 41,
@@ -672,7 +675,7 @@ export const getChecklistCamada03BaseItems = (): ChecklistItem[] => [
     description:
       "O foco visível deve percorrer os elementos interativos da seção de formulário da página, respeitando a ordem lógica e visual de apresentação.",
     category: "tela-edicao",
-    checked: false,
+    result: "Não avaliado",
     subItems: [
       {
         id: "41-1",
@@ -680,7 +683,7 @@ export const getChecklistCamada03BaseItems = (): ChecklistItem[] => [
         description:
           "O primeiro elemento focável deve ser o componente de acordeon, responsável por expandir e colapsar a seção correspondente.",
         colorIndicator: "#2196f3",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: "41-2",
@@ -688,7 +691,7 @@ export const getChecklistCamada03BaseItems = (): ChecklistItem[] => [
         description:
           "O foco visível deve avançar para os elementos interativos internos da seção, respeitando rigorosamente a ordem em que são apresentados visualmente na interface.",
         colorIndicator: "#9c27b0",
-        checked: false,
+        result: "Não avaliado",
       },
     ],
   },
@@ -699,7 +702,7 @@ export const getChecklistCamada03BaseItems = (): ChecklistItem[] => [
     description:
       "O foco visível deve alcançar, como penúltimo elemento focável da página, o botão “Salvar”, localizado na seção Laranja.",
     category: "tela-edicao",
-    checked: false,
+    result: "Não avaliado",
   },
 
   {
@@ -709,7 +712,7 @@ export const getChecklistCamada03BaseItems = (): ChecklistItem[] => [
     description:
       "A ordem interna do foco deve seguir rigorosamente a ordem de apresentação dos elementos interativos dentro do grupo.",
     category: "tela-perfil-usuario",
-    checked: false,
+    result: "Não avaliado",
   },
   {
     id: 51,
@@ -718,7 +721,7 @@ export const getChecklistCamada03BaseItems = (): ChecklistItem[] => [
     description:
       "Após a conclusão da navegação pelo cabeçalho, o foco deve avançar para o elemento de navegação de retorno à página inicial (ex.: botão ou link “Inicial”).",
     category: "tela-perfil-usuario",
-    checked: false,
+    result: "Não avaliado",
   },
   {
     id: 52,
@@ -727,7 +730,7 @@ export const getChecklistCamada03BaseItems = (): ChecklistItem[] => [
     description:
       "O foco deve percorrer todas as abas de navegação disponíveis, respeitando a ordem visual de apresentação.",
     category: "tela-perfil-usuario",
-    checked: false,
+    result: "Não avaliado",
   },
   {
     id: 53,
@@ -736,7 +739,7 @@ export const getChecklistCamada03BaseItems = (): ChecklistItem[] => [
     description:
       "O foco visível deve percorrer os elementos interativos da seção de formulário, respeitando a ordem lógica e visual de apresentação.",
     category: "tela-perfil-usuario",
-    checked: false,
+    result: "Não avaliado",
     subItems: [
       {
         id: "53-1",
@@ -744,7 +747,7 @@ export const getChecklistCamada03BaseItems = (): ChecklistItem[] => [
         description:
           "O primeiro elemento focável deve ser o botão para alteração da imagem de perfil, por ser o primeiro elemento interativo da seção do formulário.",
         colorIndicator: "#2196f3",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: "53-2",
@@ -752,7 +755,7 @@ export const getChecklistCamada03BaseItems = (): ChecklistItem[] => [
         description:
           "O segundo elemento focável deve ser o componente de acordeon, responsável por expandir e colapsar a seção correspondente.",
         colorIndicator: "#9c27b0",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: "53-3",
@@ -760,7 +763,7 @@ export const getChecklistCamada03BaseItems = (): ChecklistItem[] => [
         description:
           "Após o acordeon, o foco visível deve avançar para os elementos interativos internos da seção, respeitando rigorosamente a ordem em que são apresentados visualmente na interface.",
         colorIndicator: "#00bcd4",
-        checked: false,
+        result: "Não avaliado",
       },
     ],
   },
@@ -772,7 +775,7 @@ export const getChecklistCamada03BaseItems = (): ChecklistItem[] => [
     description:
       "A ordem interna do foco deve seguir rigorosamente a ordem de apresentação dos elementos interativos dentro do grupo.",
     category: "tela-consulta-externa",
-    checked: false,
+    result: "Não avaliado",
   },
   {
     id: 55,
@@ -781,7 +784,7 @@ export const getChecklistCamada03BaseItems = (): ChecklistItem[] => [
     description:
       "Após a conclusão da navegação pelo cabeçalho, o foco deve avançar para o elemento de navegação de retorno à página inicial (ex.: botão ou link “Inicial”).",
     category: "tela-consulta-externa",
-    checked: false,
+    result: "Não avaliado",
   },
   {
     id: 56,
@@ -790,7 +793,7 @@ export const getChecklistCamada03BaseItems = (): ChecklistItem[] => [
     description:
       "A ordem interna do foco deve contemplar:\n Campo de entrada de texto para pesquisa;\n Botão de ação associado à busca (ex.: ícone de lupa), quando aplicável.",
     category: "tela-consulta-externa",
-    checked: false,
+    result: "Não avaliado",
   },
   {
     id: 57,
@@ -799,7 +802,7 @@ export const getChecklistCamada03BaseItems = (): ChecklistItem[] => [
     description:
       "O foco visível deve percorrer o card de informações, caso haja elementos interativos, respeitando a ordem visual de apresentação.\n *Caso não haja elementos interativos, o foco deve seguir o fluxo natural, passando pelos elementos do navegador e depois manter o fluxo de navegação interna definido anteriormente.",
     category: "tela-consulta-externa",
-    checked: false,
+    result: "Não avaliado",
   },
 ];
 
@@ -839,7 +842,7 @@ export const checklistsMock: Record<1 | 2 | 3, ChecklistCamada> = {
         description:
           "Garanta que todo conteúdo seja compreensível para diversos públicos",
         category: "linguagem",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 2,
@@ -847,7 +850,7 @@ export const checklistsMock: Record<1 | 2 | 3, ChecklistCamada> = {
         description:
           "Evite também expressões regionais e termos excessivamente especializados. Prefira vocabulário comum, adequado ao público-alvo, ou ofereça explicações.",
         category: "linguagem",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 3,
@@ -855,7 +858,7 @@ export const checklistsMock: Record<1 | 2 | 3, ChecklistCamada> = {
         description:
           "Exemplo: WCAG (Web Content Accessibility Guidelines)",
         category: "linguagem",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 4,
@@ -863,7 +866,7 @@ export const checklistsMock: Record<1 | 2 | 3, ChecklistCamada> = {
         description:
           "Expressões idiomáticas podem não ser traduzidas corretamente ou compreendidas por todos",
         category: "linguagem",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 5,
@@ -871,7 +874,7 @@ export const checklistsMock: Record<1 | 2 | 3, ChecklistCamada> = {
         description:
           "Melhora a escaneabilidade e reduz a carga cognitiva da leitura",
         category: "linguagem",
-        checked: false,
+        result: "Não avaliado",
       },
 
       {
@@ -880,7 +883,7 @@ export const checklistsMock: Record<1 | 2 | 3, ChecklistCamada> = {
         description:
           "Revise também digitação e pontuação: erros podem tornar o conteúdo incompreensível quando lido por tecnologias assistivas.",
         category: "qualidade-textual",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 7,
@@ -888,7 +891,7 @@ export const checklistsMock: Record<1 | 2 | 3, ChecklistCamada> = {
         description:
           "Facilita a compreensão e o foco do leitor no assunto abordado",
         category: "qualidade-textual",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 8,
@@ -896,7 +899,7 @@ export const checklistsMock: Record<1 | 2 | 3, ChecklistCamada> = {
         description:
           "Listas são mais fáceis de escanear visualmente e navegar via tecnologia assistiva",
         category: "qualidade-textual",
-        checked: false,
+        result: "Não avaliado",
       },
 
       {
@@ -905,7 +908,7 @@ export const checklistsMock: Record<1 | 2 | 3, ChecklistCamada> = {
         description:
           "A cartilha recomenda preferencialmente fontes a partir de 16px para textos corridos, favorecendo pessoas com baixa visão.",
         category: "tipografia",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 10,
@@ -913,7 +916,7 @@ export const checklistsMock: Record<1 | 2 | 3, ChecklistCamada> = {
         description:
           "Use entrelinhas de pelo menos 1,5 vez o tamanho da fonte e espaçamento entre parágrafos de pelo menos 2 vezes o tamanho da fonte.",
         category: "tipografia",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 11,
@@ -921,7 +924,7 @@ export const checklistsMock: Record<1 | 2 | 3, ChecklistCamada> = {
         description:
           "Texto justificado cria 'rios de espaço' que dificultam a leitura para disléxicos",
         category: "tipografia",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 12,
@@ -929,7 +932,7 @@ export const checklistsMock: Record<1 | 2 | 3, ChecklistCamada> = {
         description:
           "Evite fontes cursivas ou muito ornamentadas em blocos de texto longos",
         category: "tipografia",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 13,
@@ -937,7 +940,7 @@ export const checklistsMock: Record<1 | 2 | 3, ChecklistCamada> = {
         description:
           "Teste manualmente o zoom em 200% e diferentes larguras: nenhum texto essencial deve desaparecer, ficar cortado ou se sobrepor. Preserve rótulos, campos, botões, mensagens, hierarquia e ordem de leitura, sem rolagem horizontal para textos corridos.",
         category: "tipografia",
-        checked: false,
+        result: "Não avaliado",
       },
 
       {
@@ -946,7 +949,7 @@ export const checklistsMock: Record<1 | 2 | 3, ChecklistCamada> = {
         description:
           "O texto do link deve indicar claramente seu destino ou função",
         category: "links",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 15,
@@ -954,7 +957,7 @@ export const checklistsMock: Record<1 | 2 | 3, ChecklistCamada> = {
         description:
           "Usuários de leitores de tela podem navegar listando apenas os links da página",
         category: "links",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 16,
@@ -962,7 +965,7 @@ export const checklistsMock: Record<1 | 2 | 3, ChecklistCamada> = {
         description:
           "Use descrições específicas do conteúdo vinculado para melhor usabilidade",
         category: "links",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 17,
@@ -970,14 +973,14 @@ export const checklistsMock: Record<1 | 2 | 3, ChecklistCamada> = {
         description:
           "Use a mesma descrição para o mesmo destino e descrições distintas para destinos diferentes, permitindo antecipar o resultado da navegação.",
         category: "links",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 18,
         text: "Informar formato e tamanho de arquivos nos links",
         description: 'Ex: "Baixar relatório (PDF, 2.5MB)"',
         category: "links",
-        checked: false,
+        result: "Não avaliado",
       },
 
       {
@@ -986,7 +989,7 @@ export const checklistsMock: Record<1 | 2 | 3, ChecklistCamada> = {
         description:
           "Use o atributo alt para descrever imagens que transmitem informação",
         category: "imagens",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 20,
@@ -994,7 +997,7 @@ export const checklistsMock: Record<1 | 2 | 3, ChecklistCamada> = {
         description:
           'Imagens puramente decorativas devem ter alt="" para serem ignoradas por leitores',
         category: "imagens",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 21,
@@ -1002,7 +1005,7 @@ export const checklistsMock: Record<1 | 2 | 3, ChecklistCamada> = {
         description:
           "Descreva a informação transmitida conforme o contexto e o propósito. Evite juízos de valor, metáforas, interpretações subjetivas, redundâncias e descrições excessivamente longas.",
         category: "imagens",
-        checked: false,
+        result: "Não avaliado",
       },
 
       {
@@ -1011,7 +1014,7 @@ export const checklistsMock: Record<1 | 2 | 3, ChecklistCamada> = {
         description:
           "Não use tabelas para controlar o layout visual da página",
         category: "tabelas-graficos",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 23,
@@ -1019,7 +1022,7 @@ export const checklistsMock: Record<1 | 2 | 3, ChecklistCamada> = {
         description:
           "Marque cabeçalhos com <th> e use scope='col' ou scope='row'. Prefira cabeçalhos visíveis; quando não forem visíveis, mantenha a associação disponível programaticamente.",
         category: "tabelas-graficos",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 24,
@@ -1027,7 +1030,7 @@ export const checklistsMock: Record<1 | 2 | 3, ChecklistCamada> = {
         description:
           "Use padrões, texturas ou rótulos para diferenciar dados e verifique se o gráfico continua compreensível em escala de cinza.",
         category: "tabelas-graficos",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 25,
@@ -1035,7 +1038,7 @@ export const checklistsMock: Record<1 | 2 | 3, ChecklistCamada> = {
         description:
           "Disponibilize um resumo dos dados ou uma tabela alternativa acessível",
         category: "tabelas-graficos",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 26,
@@ -1043,7 +1046,7 @@ export const checklistsMock: Record<1 | 2 | 3, ChecklistCamada> = {
         description:
           "O título da tabela (caption) ou cabeçalhos claros devem contextualizar a informação",
         category: "tabelas-graficos",
-        checked: false,
+        result: "Não avaliado",
       },
 
       {
@@ -1052,7 +1055,7 @@ export const checklistsMock: Record<1 | 2 | 3, ChecklistCamada> = {
         description:
           "Permite ao usuário decidir se tem dados/banda suficientes para baixar",
         category: "arquivos",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 28,
@@ -1060,7 +1063,7 @@ export const checklistsMock: Record<1 | 2 | 3, ChecklistCamada> = {
         description:
           "Verifique a acessibilidade conforme as especificações de cada formato, incluindo a estrutura de PDFs. Quando possível, ofereça versões alternativas de visualização, como HTML.",
         category: "arquivos",
-        checked: false,
+        result: "Não avaliado",
       },
 
       {
@@ -1069,7 +1072,7 @@ export const checklistsMock: Record<1 | 2 | 3, ChecklistCamada> = {
         description:
           "Verifique altura e largura mínimas de 24 pixels CSS em botões, ícones, links isolados e ações em listas, tabelas e cards.",
         category: "elementos-interativos",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 30,
@@ -1077,7 +1080,7 @@ export const checklistsMock: Record<1 | 2 | 3, ChecklistCamada> = {
         description:
           "Confira tamanho e espaçamento para atingir pelo menos 24 pixels CSS em todas as direções em relação a alvos adjacentes. A cartilha recomenda espaçamento inicial de 8px.",
         category: "elementos-interativos",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 31,
@@ -1085,7 +1088,7 @@ export const checklistsMock: Record<1 | 2 | 3, ChecklistCamada> = {
         description:
           "Botões executam scripts/ações na página; Links mudam a URL",
         category: "elementos-interativos",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 32,
@@ -1093,7 +1096,7 @@ export const checklistsMock: Record<1 | 2 | 3, ChecklistCamada> = {
         description:
           "Links devem possuir diferenciação (ex: sublinhado) além da cor",
         category: "elementos-interativos",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 33,
@@ -1101,7 +1104,7 @@ export const checklistsMock: Record<1 | 2 | 3, ChecklistCamada> = {
         description:
           "Avise o usuário para evitar quebra inesperada no fluxo de navegação",
         category: "elementos-interativos",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 34,
@@ -1109,7 +1112,7 @@ export const checklistsMock: Record<1 | 2 | 3, ChecklistCamada> = {
         description:
           "O link deve ficar visível ao receber foco e levar ao conteúdo principal, permitindo pular menus e blocos repetitivos.",
         category: "elementos-interativos",
-        checked: false,
+        result: "Não avaliado",
       },
 
       {
@@ -1118,7 +1121,7 @@ export const checklistsMock: Record<1 | 2 | 3, ChecklistCamada> = {
         description:
           "Teste sem mouse: Tab para avançar, Shift + Tab para voltar e Enter e/ou Espaço para acionar controles.",
         category: "navegacao-teclado",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 36,
@@ -1126,7 +1129,7 @@ export const checklistsMock: Record<1 | 2 | 3, ChecklistCamada> = {
         description:
           "Disponibilize alternativa equivalente por foco, clique ou tecla para todo conteúdo e ação apresentados por mouseover.",
         category: "navegacao-teclado",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 37,
@@ -1134,7 +1137,7 @@ export const checklistsMock: Record<1 | 2 | 3, ChecklistCamada> = {
         description:
           "O indicador deve permanecer visível, seguindo uma ordem lógica e consistente durante toda a navegação.",
         category: "navegacao-teclado",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 38,
@@ -1142,7 +1145,7 @@ export const checklistsMock: Record<1 | 2 | 3, ChecklistCamada> = {
         description:
           "Usuário deve conseguir entrar e sair de qualquer elemento usando apenas o teclado",
         category: "navegacao-teclado",
-        checked: false,
+        result: "Não avaliado",
       },
 
       {
@@ -1151,7 +1154,7 @@ export const checklistsMock: Record<1 | 2 | 3, ChecklistCamada> = {
         description:
           "O <h1> deve descrever claramente o assunto principal da página",
         category: "estrutura-documento",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 40,
@@ -1159,7 +1162,7 @@ export const checklistsMock: Record<1 | 2 | 3, ChecklistCamada> = {
         description:
           "Use h2 para seções principais e níveis subsequentes para subseções, sem saltos como h2 seguido de h4.",
         category: "estrutura-documento",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 41,
@@ -1167,7 +1170,7 @@ export const checklistsMock: Record<1 | 2 | 3, ChecklistCamada> = {
         description:
           "O título da aba deve representar claramente o conteúdo ou funcionalidade",
         category: "estrutura-documento",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 42,
@@ -1175,7 +1178,7 @@ export const checklistsMock: Record<1 | 2 | 3, ChecklistCamada> = {
         description:
           "O idioma deve refletir a língua principal da página, ex.: lang='pt-BR'",
         category: "estrutura-documento",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 43,
@@ -1183,7 +1186,7 @@ export const checklistsMock: Record<1 | 2 | 3, ChecklistCamada> = {
         description:
           "Use regiões funcionais para facilitar a navegação por leitores de tela",
         category: "estrutura-documento",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 44,
@@ -1191,7 +1194,7 @@ export const checklistsMock: Record<1 | 2 | 3, ChecklistCamada> = {
         description:
           "Autofocus pode causar desorientação e mudança brusca de contexto",
         category: "estrutura-documento",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 45,
@@ -1199,7 +1202,7 @@ export const checklistsMock: Record<1 | 2 | 3, ChecklistCamada> = {
         description:
           "Utilizar corretamente tags HTML5 para dar significado ao conteúdo",
         category: "estrutura-documento",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 46,
@@ -1207,7 +1210,7 @@ export const checklistsMock: Record<1 | 2 | 3, ChecklistCamada> = {
         description:
           "Erros de marcação podem comprometer a interpretação por leitores de tela",
         category: "estrutura-documento",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 47,
@@ -1215,7 +1218,7 @@ export const checklistsMock: Record<1 | 2 | 3, ChecklistCamada> = {
         description:
           "O conteúdo deve manter sentido quando navegado por teclado ou sem CSS",
         category: "estrutura-documento",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 48,
@@ -1223,7 +1226,7 @@ export const checklistsMock: Record<1 | 2 | 3, ChecklistCamada> = {
         description:
           "Tooltips nativos não são acessíveis via teclado ou em dispositivos móveis",
         category: "estrutura-documento",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 49,
@@ -1231,7 +1234,7 @@ export const checklistsMock: Record<1 | 2 | 3, ChecklistCamada> = {
         description:
           "Evita encerramento inesperado que prejudica usuários com deficiência",
         category: "estrutura-documento",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 50,
@@ -1239,7 +1242,7 @@ export const checklistsMock: Record<1 | 2 | 3, ChecklistCamada> = {
         description:
           "O elemento main deve conter exclusivamente o conteúdo principal",
         category: "estrutura-documento",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 51,
@@ -1247,7 +1250,7 @@ export const checklistsMock: Record<1 | 2 | 3, ChecklistCamada> = {
         description:
           "Cabeçalhos devem representar estrutura e não apenas estilo (use CSS para isso)",
         category: "estrutura-documento",
-        checked: false,
+        result: "Não avaliado",
       },
 
       {
@@ -1256,7 +1259,7 @@ export const checklistsMock: Record<1 | 2 | 3, ChecklistCamada> = {
         description:
           "O foco deve ir automaticamente para o modal quando ele é ativado",
         category: "modais",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 53,
@@ -1264,7 +1267,7 @@ export const checklistsMock: Record<1 | 2 | 3, ChecklistCamada> = {
         description:
           "Implemente 'focus trap' para impedir navegação fora do modal aberto",
         category: "modais",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 54,
@@ -1272,7 +1275,7 @@ export const checklistsMock: Record<1 | 2 | 3, ChecklistCamada> = {
         description:
           "Ao fechar o modal, retorne o foco ao botão que o abriu para manter o fluxo",
         category: "modais",
-        checked: false,
+        result: "Não avaliado",
       },
 
       {
@@ -1281,7 +1284,7 @@ export const checklistsMock: Record<1 | 2 | 3, ChecklistCamada> = {
         description:
           "Todo input, select ou textarea deve ter um <label> explícito ou nome acessível (aria-label ou aria-labelledby)",
         category: "formularios",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 56,
@@ -1289,7 +1292,7 @@ export const checklistsMock: Record<1 | 2 | 3, ChecklistCamada> = {
         description:
           "Facilita a localização e correção de problemas antes de reenvio",
         category: "formularios",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 57,
@@ -1297,7 +1300,7 @@ export const checklistsMock: Record<1 | 2 | 3, ChecklistCamada> = {
         description:
           "Utilize aria-describedby para vincular o erro ao input correspondente",
         category: "formularios",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 58,
@@ -1305,7 +1308,7 @@ export const checklistsMock: Record<1 | 2 | 3, ChecklistCamada> = {
         description:
           "Comunique erros, sucesso e alertas com texto e informação programática, sem depender exclusivamente de cores, posição visual ou ícones sem alternativa textual.",
         category: "formularios",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 59,
@@ -1313,7 +1316,7 @@ export const checklistsMock: Record<1 | 2 | 3, ChecklistCamada> = {
         description:
           "Informe textualmente e de forma programática o sucesso ou a falha no envio. Em caso de erro, explique como corrigir e prosseguir.",
         category: "formularios",
-        checked: false,
+        result: "Não avaliado",
       },
 
       {
@@ -1322,7 +1325,7 @@ export const checklistsMock: Record<1 | 2 | 3, ChecklistCamada> = {
         description:
           "Relação mínima de 4.5:1 para texto normal e 3:1 para texto grande",
         category: "percepcao-visual",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 61,
@@ -1330,7 +1333,7 @@ export const checklistsMock: Record<1 | 2 | 3, ChecklistCamada> = {
         description:
           "Componentes de interface devem ter contraste mínimo de 3:1",
         category: "percepcao-visual",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 62,
@@ -1338,7 +1341,7 @@ export const checklistsMock: Record<1 | 2 | 3, ChecklistCamada> = {
         description:
           "Os campos devem ser claramente delimitados contra o fundo da página",
         category: "percepcao-visual",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 63,
@@ -1346,7 +1349,7 @@ export const checklistsMock: Record<1 | 2 | 3, ChecklistCamada> = {
         description:
           "Use overlays escuros ou sombras no texto para garantir contraste",
         category: "percepcao-visual",
-        checked: false,
+        result: "Não avaliado",
       },
 
       {
@@ -1355,7 +1358,7 @@ export const checklistsMock: Record<1 | 2 | 3, ChecklistCamada> = {
         description:
           "O layout deve se adaptar fluidamente entre modo retrato e paisagem",
         category: "uso-mobile",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 65,
@@ -1363,7 +1366,7 @@ export const checklistsMock: Record<1 | 2 | 3, ChecklistCamada> = {
         description:
           "Conteúdo deve fluir verticalmente em larguras menores (Design Responsivo)",
         category: "uso-mobile",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 66,
@@ -1371,34 +1374,34 @@ export const checklistsMock: Record<1 | 2 | 3, ChecklistCamada> = {
         description:
           "Botões e ícones devem ser facilmente acionáveis, com espaço suficiente para rolar a página sem ativar controles por acidente.",
         category: "uso-mobile",
-        checked: false,
+        result: "Não avaliado",
       },
 
       {
         id: 67,
         text: 'Devem conter <input type="text"> ou <textarea>',
         category: "campos-texto",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 68,
         text: "Informar limites de caracteres no rótulo ou texto de ajuda",
         description: 'Ex.: "Máx. 255 caracteres". A instrução deve estar disponível antes do preenchimento.',
         category: "campos-texto",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 69,
         text: "Campos somente leitura usam readonly, não disabled",
         description: "Para manter leitura por tecnologias assistivas.",
         category: "campos-texto",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 70,
         text: "Identificar campos somente leitura como informativos no rótulo ou ajuda",
         category: "campos-texto",
-        checked: false,
+        result: "Não avaliado",
       },
 
       {
@@ -1406,7 +1409,7 @@ export const checklistsMock: Record<1 | 2 | 3, ChecklistCamada> = {
         text: 'Implementados preferencialmente como <input type="text">',
         description: "Associe validação controlada ao campo de texto, conforme a orientação da cartilha, para evitar conflitos com leitores de tela.",
         category: "campos-numericos",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 72,
@@ -1414,46 +1417,46 @@ export const checklistsMock: Record<1 | 2 | 3, ChecklistCamada> = {
         description:
           "Explique a formatação, por exemplo: 'Use vírgula para casas decimais'.",
         category: "campos-numericos",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 73,
         text: "Máscaras não bloqueiam navegação por teclado nem alteram valor sem aviso",
         category: "campos-numericos",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 74,
         text: "Identificar campos numéricos somente leitura como informativos no rótulo ou ajuda",
         category: "campos-numericos",
-        checked: false,
+        result: "Não avaliado",
       },
 
       {
         id: 75,
         text: "Utiliza <select> nativo sempre que possível",
         category: "campos-selecao",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 76,
         text: 'Opção padrão informativa ("Selecione uma opção")',
         category: "campos-selecao",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 77,
         text: "Campo expõe nome do campo, opção selecionada e quantidade de opções",
         description: "Ex.: Fazenda Rio Preto, opção 1 de 5",
         category: "campos-selecao",
-        checked: false,
+        result: "Não avaliado",
       },
 
       {
         id: 78,
         text: 'Utiliza o padrão WAI-ARIA (role="combobox")',
         category: "selecao-pesquisavel",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 79,
@@ -1461,46 +1464,46 @@ export const checklistsMock: Record<1 | 2 | 3, ChecklistCamada> = {
         description:
           "aria-expanded reflete a abertura da lista, aria-controls aponta para os resultados e aria-activedescendant referencia o ID da opção ativa enquanto o foco permanece no campo.",
         category: "selecao-pesquisavel",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 80,
         text: "Lista de opções é anunciada ao abrir",
         category: "selecao-pesquisavel",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 81,
         text: "Campo expõe nome do campo, opção selecionada e quantidade de opções",
         description: "Fazenda Rio Preto, opção 1 de 5",
         category: "selecao-pesquisavel",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 82,
         text: "Rótulo informa que o campo é pesquisável",
         category: "selecao-pesquisavel",
-        checked: false,
+        result: "Não avaliado",
       },
 
       {
         id: 83,
         text: "Permite digitação manual",
         category: "campos-data",
-        checked: false,
+        result: "Não avaliado",
       },
 
       {
         id: 84,
         text: 'Implementar upload com <input type="file"> e rótulo claro e descritivo',
         category: "upload-arquivos",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 85,
         text: "Informa previamente tipos aceitos, tamanho máximo e quantidade permitida",
         category: "upload-arquivos",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 86,
@@ -1508,7 +1511,7 @@ export const checklistsMock: Record<1 | 2 | 3, ChecklistCamada> = {
         description:
           "Ex.: upload concluído, erro no envio ou arquivo removido",
         category: "upload-arquivos",
-        checked: false,
+        result: "Não avaliado",
       },
 
       {
@@ -1516,7 +1519,7 @@ export const checklistsMock: Record<1 | 2 | 3, ChecklistCamada> = {
         text: "Utiliza o elemento nativo <button> para ações",
         description: "Evite divs ou spans clicáveis",
         category: "botoes",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 88,
@@ -1524,7 +1527,7 @@ export const checklistsMock: Record<1 | 2 | 3, ChecklistCamada> = {
         description:
           "Apresente indicação visual clara e exponha o estado com disabled ou aria-disabled='true'. Ao usar aria-disabled, impeça também a execução da ação.",
         category: "botoes",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 89,
@@ -1532,7 +1535,7 @@ export const checklistsMock: Record<1 | 2 | 3, ChecklistCamada> = {
         description:
           "O botão deve responder às teclas Enter e Espaço sem implementação manual extra",
         category: "botoes",
-        checked: false,
+        result: "Não avaliado",
       },
 
       {
@@ -1541,7 +1544,7 @@ export const checklistsMock: Record<1 | 2 | 3, ChecklistCamada> = {
         description:
           'Prefira <input type="checkbox"> ou <select multiple> em vez de componentes customizados',
         category: "selecao-multipla",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 91,
@@ -1549,7 +1552,7 @@ export const checklistsMock: Record<1 | 2 | 3, ChecklistCamada> = {
         description:
           "Use required, aria-required e mensagens de erro associadas ao grupo quando aplicável",
         category: "selecao-multipla",
-        checked: false,
+        result: "Não avaliado",
       },
 
       {
@@ -1558,7 +1561,7 @@ export const checklistsMock: Record<1 | 2 | 3, ChecklistCamada> = {
         description:
           "Implemente escolhas booleanas usando radio buttons (Sim/Não) ou switch acessível",
         category: "booleano",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 93,
@@ -1566,245 +1569,245 @@ export const checklistsMock: Record<1 | 2 | 3, ChecklistCamada> = {
         description:
           "Apenas uma opção pode estar selecionada por vez e o estado deve refletir o valor real",
         category: "booleano",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 94,
         text: "Preferir frases curtas, ordem direta e linguagem inclusiva",
         description: "Organize as frases em sujeito, verbo e complemento, com palavras comuns e adequadas ao público-alvo.",
         category: "linguagem",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 95,
         text: "Oferecer apoio para conteúdos que exigem conhecimento avançado",
         description: "Inclua informações complementares, exemplos explicativos ou uma versão simplificada quando a complexidade do assunto exigir.",
         category: "qualidade-textual",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 96,
         text: "Limitar a largura das linhas para favorecer a leitura",
         description: "A cartilha recomenda aproximadamente 60 caracteres ou 11 a 13 palavras por linha em textos corridos.",
         category: "tipografia",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 97,
         text: "Garantir espaçamento entre palavras de pelo menos 0,16 vez o tamanho da fonte",
         description: "Verifique a separação entre palavras para facilitar o acompanhamento do texto.",
         category: "tipografia",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 98,
         text: "Informar quando o link leva a um site externo",
         description: "Quando aplicável, indique o destino externo de forma compreensível e acessível antes do acionamento.",
         category: "links",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 99,
         text: "Considerar a estrutura FSPA na descrição de imagens",
         description: "Quando apropriado, descreva Formato, Sujeito, Contexto/Paisagem e Ação. Prefira verbos no presente e evite gerundismo, sem incluir detalhes irrelevantes ao propósito da imagem.",
         category: "imagens",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 100,
         text: "Simplificar tabelas complexas sempre que possível",
         description: "Considere dividir informações extensas em tabelas menores, preservando a relação e a compreensão dos dados.",
         category: "tabelas-graficos",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 101,
         text: "Associar explicitamente células e cabeçalhos em tabelas complexas",
         description: "Utilize headers referenciando os IDs dos cabeçalhos para que o leitor de tela identifique as relações entre linha, coluna e célula.",
         category: "tabelas-graficos",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 102,
         text: "Verificar a leitura do valor, da linha e da coluna em cada célula",
         description: "Teste com leitor de tela se o usuário compreende o dado e seus cabeçalhos correspondentes ao navegar pela tabela.",
         category: "tabelas-graficos",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 103,
         text: "Contextualizar o nome acessível das ações com o registro da linha",
         description: "Botões, links, checkboxes, seleções e menus de ações devem identificar sobre qual registro atuam. Ex.: 'Visualizar Ana Paula', em vez de apenas 'Visualizar'.",
         category: "tabelas-graficos",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 104,
         text: "Garantir foco visível em todos os controles interativos",
         description: "Verifique botões, links, ícones acionáveis e controles personalizados durante a navegação por teclado.",
         category: "elementos-interativos",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 105,
         text: "Permitir abrir, percorrer e fechar menus e componentes expansíveis por teclado",
         description: "Garanta navegação interna sem mouse e gestão de foco ao ativar componentes ou exibir elementos dinamicamente.",
         category: "navegacao-teclado",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 106,
         text: "Avaliar alternativas antes de utilizar um modal",
         description: "Prefira, quando possível, conteúdo na própria página, acordeons, seções expansíveis ou navegação para outra tela.",
         category: "modais",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 107,
         text: "Disponibilizar botão de fechamento visível e acessível no modal",
         description: "Use um controle fácil de localizar, com nome claro como 'Fechar' ou 'Cancelar', operável por teclado e reconhecido por leitores de tela.",
         category: "modais",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 108,
         text: "Permitir fechar o modal com a tecla Escape",
         description: "O usuário deve conseguir encerrar o diálogo sem depender do mouse.",
         category: "modais",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 109,
         text: "Impedir acesso ao conteúdo em segundo plano enquanto o modal estiver aberto",
         description: "O fundo deve ficar inacessível ao teclado e, quando aplicável, oculto programaticamente das tecnologias assistivas.",
         category: "modais",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 110,
         text: "Identificar semanticamente o modal e fornecer um rótulo acessível",
         description: "Use role='dialog' ou role='alertdialog', conforme o propósito, com um nome que identifique o conteúdo do diálogo.",
         category: "modais",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 111,
         text: "Informar a unidade de medida dos campos numéricos",
         description: "Apresente a unidade associada ao valor, como hectares, metros ou quilogramas, para evitar interpretações ambíguas.",
         category: "campos-numericos",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 112,
         text: "Usar readonly em campos numéricos somente leitura, em vez de disabled",
         description: "Preserve a leitura por tecnologias assistivas quando o valor for apenas informativo.",
         category: "campos-numericos",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 113,
         text: "Identificar seleções personalizadas com papel e nome acessível",
         description: "Quando houver um listbox personalizado, use role='listbox' e aria-label ou aria-labelledby. Prefira o select nativo sem substituir sua semântica por ARIA desnecessária.",
         category: "campos-selecao",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 114,
         text: "Atualizar a opção ativa ao navegar por um listbox personalizado",
         description: "Ao usar aria-activedescendant, mantenha o foco no listbox e atualize o ID da opção ativa durante a navegação por setas, permitindo seu anúncio pelo leitor de tela.",
         category: "campos-selecao",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 115,
         text: "Relacionar opções externas ao listbox quando necessário",
         description: "Use aria-owns quando as opções não forem filhas do listbox no DOM e a relação programática precisar ser estabelecida.",
         category: "campos-selecao",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 116,
         text: "Expor seleção múltipla e estado das opções no listbox personalizado",
         description: "Quando aplicável, defina aria-multiselectable='true' e informe aria-selected='true' ou 'false' em cada opção selecionável.",
         category: "campos-selecao",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 117,
         text: "Comunicar obrigatoriedade e somente leitura nas seleções",
         description: "Em listboxes personalizados, use aria-required e aria-readonly quando aplicáveis. No estado somente leitura, permita navegar sem alterar a seleção.",
         category: "campos-selecao",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 118,
         text: "Permitir acessar e percorrer todas as opções do combobox por teclado",
         description: "As opções devem ser alcançáveis sem mouse e a opção ativa deve ser anunciada durante a navegação por setas.",
         category: "selecao-pesquisavel",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 119,
         text: "Confirmar a opção do combobox com Enter sem perder o foco do campo",
         description: "Selecione o item ativo, feche a lista atualizando aria-expanded para false e anuncie o valor escolhido, mantendo o foco na entrada.",
         category: "selecao-pesquisavel",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 120,
         text: "Explicar o motivo quando a data for somente leitura",
         description: "Se uma regra de negócio impedir a edição, informe a razão no texto de ajuda do campo.",
         category: "campos-data",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 121,
         text: "Informar previamente se o envio de arquivos é obrigatório ou opcional",
         description: "Apresente essa condição junto às instruções antes de o usuário interagir com o upload.",
         category: "upload-arquivos",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 122,
         text: "Não depender apenas de ícones ou placeholders nas instruções de upload",
         description: "Use rótulos e textos de ajuda claros para comunicar as regras de envio.",
         category: "upload-arquivos",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 123,
         text: "Dar aos botões nomes que descrevam claramente a ação",
         description: "Use rótulos como 'Salvar', 'Cancelar' ou 'Adicionar', evitando nomes genéricos como 'botão'.",
         category: "botoes",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 124,
         text: "Usar type='submit' nos botões que enviam formulários",
         description: "Preserve o comportamento esperado de envio, inclusive ao pressionar Enter nos campos do formulário.",
         category: "botoes",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 125,
         text: "Usar type='button' nas ações que não devem enviar o formulário",
         description: "Abrir modais, adicionar itens ou limpar campos não deve provocar submissões acidentais.",
         category: "botoes",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 126,
         text: "Verificar seleção múltipla por teclado e leitor de tela",
         description: "Confirme que todas as opções de checkbox ou select multiple são operáveis por teclado e corretamente anunciadas.",
         category: "selecao-multipla",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 127,
         text: "Identificar semanticamente o conjunto da escolha booleana",
         description: "Agrupe radio buttons em fieldset e legend ou use um switch com semântica acessível equivalente. O leitor de tela deve compreender a decisão de sim/não ou verdadeiro/falso e o estado atual.",
         category: "booleano",
-        checked: false,
+        result: "Não avaliado",
       },
     ],
   },
@@ -1818,7 +1821,7 @@ export const checklistsMock: Record<1 | 2 | 3, ChecklistCamada> = {
         description:
           "Associar rótulo (ex: <label>) explícito via aria-labelledby descrevendo claramente o conteúdo esperado.",
         category: "campos-texto",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 2,
@@ -1826,7 +1829,7 @@ export const checklistsMock: Record<1 | 2 | 3, ChecklistCamada> = {
         description:
           "O input deve ter label associado e expor corretamente estados como required e readonly",
         category: "campos-texto",
-        checked: false,
+        result: "Não avaliado",
       },
 
       {
@@ -1835,7 +1838,7 @@ export const checklistsMock: Record<1 | 2 | 3, ChecklistCamada> = {
         description:
           "A unidade deve estar vinculada ao campo por texto visível ou aria-describedby",
         category: "campos-numericos",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 4,
@@ -1843,7 +1846,7 @@ export const checklistsMock: Record<1 | 2 | 3, ChecklistCamada> = {
         description:
           "Ex.: valor fora do intervalo, formato inválido ou campo obrigatório",
         category: "campos-numericos",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 5,
@@ -1851,7 +1854,7 @@ export const checklistsMock: Record<1 | 2 | 3, ChecklistCamada> = {
         description:
           "Associar rótulo (ex: <label>) explícito via aria-labelledby descrevendo claramente o conteúdo esperado.",
         category: "campos-numericos",
-        checked: false,
+        result: "Não avaliado",
       },
 
       {
@@ -1859,7 +1862,7 @@ export const checklistsMock: Record<1 | 2 | 3, ChecklistCamada> = {
         text: "Navegação completa por teclado",
         description: "Utilizando as teclas Tab, Setas, Enter e Esc",
         category: "campos-selecao",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 7,
@@ -1867,14 +1870,14 @@ export const checklistsMock: Record<1 | 2 | 3, ChecklistCamada> = {
         description:
           "Associar rótulo (ex: <label>) explícito via aria-labelledby descrevendo claramente o conteúdo esperado.",
         category: "campos-numericos",
-        checked: false,
+        result: "Não avaliado",
       },
 
       {
         id: 8,
         text: "Navegação por setas anuncia item em foco",
         category: "selecao-pesquisavel",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 9,
@@ -1882,14 +1885,14 @@ export const checklistsMock: Record<1 | 2 | 3, ChecklistCamada> = {
         description:
           "Associar rótulo (ex: <label>) explícito via aria-labelledby descrevendo claramente o conteúdo esperado.",
         category: "campos-numericos",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 10,
         text: "Navegação completa por teclado",
         description: "Utilizando as teclas Tab, Setas, Enter e Esc",
         category: "selecao-pesquisavel",
-        checked: false,
+        result: "Não avaliado",
       },
 
       {
@@ -1898,7 +1901,7 @@ export const checklistsMock: Record<1 | 2 | 3, ChecklistCamada> = {
         description:
           "No texto de ajuda visível ou Programaticamente associado ao campo (ex: aria-describedby).",
         category: "campos-data",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 12,
@@ -1906,13 +1909,13 @@ export const checklistsMock: Record<1 | 2 | 3, ChecklistCamada> = {
         description:
           "Ex.: datas mínimas/máximas, datas indisponíveis ou restrições de período",
         category: "campos-data",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 13,
         text: "Placeholder não é a única instrução",
         category: "campos-data",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 14,
@@ -1920,19 +1923,19 @@ export const checklistsMock: Record<1 | 2 | 3, ChecklistCamada> = {
         description:
           "Deve utilizar papel semântico adequado (ex.: role='dialog')",
         category: "campos-data",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 15,
         text: "Foco vai para o calendário ao abrir e retorna ao campo ao fechar",
         category: "campos-data",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 16,
         text: "Totalmente navegável por teclado",
         category: "campos-data",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 17,
@@ -1940,7 +1943,7 @@ export const checklistsMock: Record<1 | 2 | 3, ChecklistCamada> = {
         description:
           "Datas selecionadas, foco atual e estados devem estar disponíveis programaticamente",
         category: "campos-data",
-        checked: false,
+        result: "Não avaliado",
       },
 
       {
@@ -1948,19 +1951,19 @@ export const checklistsMock: Record<1 | 2 | 3, ChecklistCamada> = {
         text: "Navegação completa por teclado",
         description: "Utilizando as teclas Tab, Setas, Enter e Esc",
         category: "selecao-pesquisavel",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 19,
         text: "Exibe nome do arquivo após upload",
         category: "upload-arquivos",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 20,
         text: "Possui botões de baixar e remover",
         category: "upload-arquivos",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 21,
@@ -1968,44 +1971,44 @@ export const checklistsMock: Record<1 | 2 | 3, ChecklistCamada> = {
         description:
           "Evita perda de contexto ou retorno inesperado ao topo da página",
         category: "upload-arquivos",
-        checked: false,
+        result: "Não avaliado",
       },
 
       {
         id: 22,
         text: "Utilizar <fieldset> e <legend> para agrupar elementos",
         category: "campos-dinamicos",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 23,
         text: "Cada instância adicionada possui seu próprio grupo/faz parte de um grupo",
         category: "campos-dinamicos",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 24,
         text: "Botões de adicionar/remover usam <button>",
         category: "campos-dinamicos",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 25,
         text: "Rótulos dos botões são claros",
         category: "campos-dinamicos",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 26,
         text: "Alterações dinâmicas anunciadas (aria-live)",
         category: "campos-dinamicos",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 27,
         text: "Foco é movido de forma previsível",
         category: "campos-dinamicos",
-        checked: false,
+        result: "Não avaliado",
       },
 
       {
@@ -2014,7 +2017,7 @@ export const checklistsMock: Record<1 | 2 | 3, ChecklistCamada> = {
         description:
           "O botão deve ter texto visível ou, quando usar apenas ícone, aria-label ou aria-labelledby",
         category: "botoes",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 29,
@@ -2022,7 +2025,7 @@ export const checklistsMock: Record<1 | 2 | 3, ChecklistCamada> = {
         description:
           'Evite rótulos genéricos como "OK" ou "Clique aqui"; descreva o resultado da ação',
         category: "botoes",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 30,
@@ -2030,7 +2033,7 @@ export const checklistsMock: Record<1 | 2 | 3, ChecklistCamada> = {
         description:
           "Exclusões ou ações irreversíveis devem exigir confirmação antes da execução",
         category: "botoes",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 31,
@@ -2038,7 +2041,7 @@ export const checklistsMock: Record<1 | 2 | 3, ChecklistCamada> = {
         description:
           "Feedback de sucesso ou erro deve ser exibido visualmente e anunciado ao leitor de tela",
         category: "botoes",
-        checked: false,
+        result: "Não avaliado",
       },
 
       {
@@ -2047,7 +2050,7 @@ export const checklistsMock: Record<1 | 2 | 3, ChecklistCamada> = {
         description:
           "Use <fieldset> para agrupar opções e <legend> para fornecer um rótulo comum ao grupo",
         category: "selecao-multipla",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 33,
@@ -2055,7 +2058,7 @@ export const checklistsMock: Record<1 | 2 | 3, ChecklistCamada> = {
         description:
           'Indique explicitamente quando a seleção permitir múltiplas opções (ex: "Classificação – seleção múltipla")',
         category: "selecao-multipla",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 34,
@@ -2063,7 +2066,7 @@ export const checklistsMock: Record<1 | 2 | 3, ChecklistCamada> = {
         description:
           "Todas as opções devem ser selecionáveis e desmarcáveis via teclado, sem dependência do mouse",
         category: "selecao-multipla",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 35,
@@ -2071,7 +2074,7 @@ export const checklistsMock: Record<1 | 2 | 3, ChecklistCamada> = {
         description:
           "Cada opção deve possuir <label> associado corretamente ao respectivo controle",
         category: "selecao-multipla",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 36,
@@ -2079,7 +2082,7 @@ export const checklistsMock: Record<1 | 2 | 3, ChecklistCamada> = {
         description:
           "Alterações que afetam outros campos devem atualizar estados e mensagens de forma consistente",
         category: "selecao-multipla",
-        checked: false,
+        result: "Não avaliado",
       },
 
       {
@@ -2088,7 +2091,7 @@ export const checklistsMock: Record<1 | 2 | 3, ChecklistCamada> = {
         description:
           "Use <fieldset> e <legend> ou aria-labelledby para identificar o grupo de opções",
         category: "booleano",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 38,
@@ -2096,7 +2099,7 @@ export const checklistsMock: Record<1 | 2 | 3, ChecklistCamada> = {
         description:
           'Use pares claros como "Sim / Não" ou "Ativar / Desativar"',
         category: "booleano",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 39,
@@ -2104,7 +2107,7 @@ export const checklistsMock: Record<1 | 2 | 3, ChecklistCamada> = {
         description:
           "Quando usar radio buttons, a navegação entre opções deve ocorrer pelas setas",
         category: "booleano",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 40,
@@ -2112,7 +2115,7 @@ export const checklistsMock: Record<1 | 2 | 3, ChecklistCamada> = {
         description:
           "Alterações de valor devem atualizar campos dependentes sem perda de foco ou contexto",
         category: "booleano",
-        checked: false,
+        result: "Não avaliado",
       },
 
       {
@@ -2121,7 +2124,7 @@ export const checklistsMock: Record<1 | 2 | 3, ChecklistCamada> = {
         description:
           "Implemente o card como <article> para conteúdo independente ou <section> quando fizer parte de um agrupamento maior",
         category: "card-informacoes",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 42,
@@ -2129,7 +2132,7 @@ export const checklistsMock: Record<1 | 2 | 3, ChecklistCamada> = {
         description:
           "A estrutura do HTML deve refletir a ordem visual e semântica do conteúdo do card",
         category: "card-informacoes",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 43,
@@ -2137,7 +2140,7 @@ export const checklistsMock: Record<1 | 2 | 3, ChecklistCamada> = {
         description:
           "Estados como ativo, inativo ou selecionado devem ter indicação visual adicional",
         category: "card-informacoes",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 44,
@@ -2145,7 +2148,7 @@ export const checklistsMock: Record<1 | 2 | 3, ChecklistCamada> = {
         description:
           "Use texto, ícones com rótulo ou atributos ARIA para indicar estados do card",
         category: "card-informacoes",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 45,
@@ -2153,7 +2156,7 @@ export const checklistsMock: Record<1 | 2 | 3, ChecklistCamada> = {
         description:
           'Use aria-hidden="true" ou CSS para ocultar ícones que não transmitem informação',
         category: "card-informacoes",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 46,
@@ -2161,7 +2164,7 @@ export const checklistsMock: Record<1 | 2 | 3, ChecklistCamada> = {
         description:
           'Botões como "Ver mais" ou "Visualizar" devem ser elementos <button> ou links com nome acessível',
         category: "card-informacoes",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 47,
@@ -2169,7 +2172,7 @@ export const checklistsMock: Record<1 | 2 | 3, ChecklistCamada> = {
         description:
           "O card deve ter um título usando heading apropriado (ex: <h3>) para identificar seu conteúdo",
         category: "card-informacoes",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 48,
@@ -2177,7 +2180,7 @@ export const checklistsMock: Record<1 | 2 | 3, ChecklistCamada> = {
         description:
           "Links, botões e controles internos devem ser navegáveis via TAB",
         category: "card-informacoes",
-        checked: false,
+        result: "Não avaliado",
       },
 
       {
@@ -2186,7 +2189,7 @@ export const checklistsMock: Record<1 | 2 | 3, ChecklistCamada> = {
         description:
           'O contêiner da árvore deve usar role="tree" e cada nó interativo role="treeitem"',
         category: "estrutura-arvore",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 50,
@@ -2194,7 +2197,7 @@ export const checklistsMock: Record<1 | 2 | 3, ChecklistCamada> = {
         description:
           "Use aria-expanded, aria-level, aria-selected e aria-setsize/aria-posinset quando aplicável",
         category: "estrutura-arvore",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 51,
@@ -2202,7 +2205,7 @@ export const checklistsMock: Record<1 | 2 | 3, ChecklistCamada> = {
         description:
           "A navegação interna deve ocorrer por setas, mantendo um único item acessível via TAB",
         category: "estrutura-arvore",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 52,
@@ -2210,7 +2213,7 @@ export const checklistsMock: Record<1 | 2 | 3, ChecklistCamada> = {
         description:
           "Setas para navegação, Enter/Espaço para seleção e expansão/retração dos nós",
         category: "estrutura-arvore",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 53,
@@ -2218,7 +2221,7 @@ export const checklistsMock: Record<1 | 2 | 3, ChecklistCamada> = {
         description:
           "Itens filhos devem estar corretamente aninhados no DOM",
         category: "estrutura-arvore",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 54,
@@ -2226,7 +2229,7 @@ export const checklistsMock: Record<1 | 2 | 3, ChecklistCamada> = {
         description:
           "Expansão, colapso e seleção devem ser comunicados ao leitor de tela em tempo real",
         category: "estrutura-arvore",
-        checked: false,
+        result: "Não avaliado",
       },
 
       {
@@ -2235,7 +2238,7 @@ export const checklistsMock: Record<1 | 2 | 3, ChecklistCamada> = {
         description:
           'Utilize role="dialog" para modais de conteúdo, formulários ou informações não críticas',
         category: "caixas-dialogo-conteudo",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 56,
@@ -2243,7 +2246,7 @@ export const checklistsMock: Record<1 | 2 | 3, ChecklistCamada> = {
         description:
           "Use aria-modal apenas quando o foco e a interação com o fundo forem bloqueados",
         category: "caixas-dialogo-conteudo",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 57,
@@ -2251,7 +2254,7 @@ export const checklistsMock: Record<1 | 2 | 3, ChecklistCamada> = {
         description:
           "Título via aria-labelledby e descrição via aria-describedby",
         category: "caixas-dialogo-conteudo",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 58,
@@ -2259,7 +2262,7 @@ export const checklistsMock: Record<1 | 2 | 3, ChecklistCamada> = {
         description:
           "O foco inicial deve ir para o título ou primeiro elemento interativo",
         category: "caixas-dialogo-conteudo",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 59,
@@ -2267,14 +2270,14 @@ export const checklistsMock: Record<1 | 2 | 3, ChecklistCamada> = {
         description:
           "O foco deve permanecer dentro do diálogo enquanto estiver aberto",
         category: "caixas-dialogo-conteudo",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 60,
         text: "Pode ser fechado por ação explícita do usuário",
         description: "Fechar via botão, Esc ou ação clara",
         category: "caixas-dialogo-conteudo",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 61,
@@ -2282,7 +2285,7 @@ export const checklistsMock: Record<1 | 2 | 3, ChecklistCamada> = {
         description:
           "Ao fechar, o foco deve retornar ao botão ou link que abriu o diálogo",
         category: "caixas-dialogo-conteudo",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 62,
@@ -2290,7 +2293,7 @@ export const checklistsMock: Record<1 | 2 | 3, ChecklistCamada> = {
         description:
           "Leitor de tela deve anunciar título, texto e botões disponíveis",
         category: "caixas-dialogo-conteudo",
-        checked: false,
+        result: "Não avaliado",
       },
 
       {
@@ -2299,7 +2302,7 @@ export const checklistsMock: Record<1 | 2 | 3, ChecklistCamada> = {
         description:
           "Utilize alertdialog somente para mensagens críticas que exigem atenção imediata",
         category: "caixas-dialogo-alerta",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 64,
@@ -2307,7 +2310,7 @@ export const checklistsMock: Record<1 | 2 | 3, ChecklistCamada> = {
         description:
           "O leitor de tela deve anunciar o alerta assim que o diálogo for aberto",
         category: "caixas-dialogo-alerta",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 65,
@@ -2315,7 +2318,7 @@ export const checklistsMock: Record<1 | 2 | 3, ChecklistCamada> = {
         description:
           "O foco deve ir diretamente para a mensagem ou botão primário",
         category: "caixas-dialogo-alerta",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 66,
@@ -2323,7 +2326,7 @@ export const checklistsMock: Record<1 | 2 | 3, ChecklistCamada> = {
         description:
           'Botões como "Confirmar", "Cancelar" ou "Excluir" devem ser explícitos',
         category: "caixas-dialogo-alerta",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 67,
@@ -2331,7 +2334,7 @@ export const checklistsMock: Record<1 | 2 | 3, ChecklistCamada> = {
         description:
           "Mensagens de erro devem ser textuais e compreensíveis",
         category: "caixas-dialogo-alerta",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 68,
@@ -2339,7 +2342,7 @@ export const checklistsMock: Record<1 | 2 | 3, ChecklistCamada> = {
         description:
           "Alertas não devem desaparecer sem ação do usuário",
         category: "caixas-dialogo-alerta",
-        checked: false,
+        result: "Não avaliado",
       },
       {
         id: 69,
@@ -2347,7 +2350,7 @@ export const checklistsMock: Record<1 | 2 | 3, ChecklistCamada> = {
         description:
           "Após fechar o alerta, o foco deve retornar ao contexto anterior",
         category: "caixas-dialogo-alerta",
-        checked: false,
+        result: "Não avaliado",
       },
     ],
   },

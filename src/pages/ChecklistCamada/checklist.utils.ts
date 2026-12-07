@@ -2,6 +2,7 @@ import {
   checklistsMock,
   getChecklistCamada03Items,
   type ChecklistCategory,
+  type ChecklistResult,
   type ChecklistItem,
   type VariacaoTelaBusca,
   type VariacaoTelaVisualizacao,
@@ -60,107 +61,32 @@ export function filterCategories(
 export function calculateProgress(items: ChecklistItem[]) {
   let totalItems = 0;
   let completedItems = 0;
-
-  items.forEach((item) => {
-    if (item.subItems?.length) {
-      totalItems += item.subItems.length;
-      completedItems += item.subItems.filter(
-        (subItem) => subItem.checked,
-      ).length;
-    } else {
-      totalItems += 1;
-      if (item.checked) completedItems += 1;
+  let passed = 0;
+  let corrections = 0;
+  for (const item of items) {
+    for (const leaf of item.subItems?.length ? item.subItems : [item]) {
+      totalItems++;
+      if (leaf.result !== "Não avaliado") completedItems++;
+      if (leaf.result === "Atende") passed++;
+      if (leaf.result === "Precisa de correção") corrections++;
     }
-  });
-
-  const progress = Math.round(
-    totalItems > 0 ? (completedItems / totalItems) * 100 : 0,
-  );
-
-  return {
-    totalItems,
-    completedItems,
-    progress,
-  };
+  }
+  const applicable = passed + corrections;
+  const progress = totalItems ? Math.round(100 * completedItems / totalItems) : 0;
+  const compliance = applicable ? Math.round(100 * passed / applicable) : null;
+  return { totalItems, completedItems, passed, corrections, applicable, compliance, progress };
 }
 
-export function toggleChecklistItem(
-  items: ChecklistItem[],
-  itemId: number,
-) {
-  return items.map((item) => {
+export function reviewSummary({ completedItems, totalItems, corrections }: ReturnType<typeof calculateProgress>) {
+  const issues = corrections === 1 ? "1 precisa de correção" : `${corrections} precisam de correção`;
+  return `${completedItems} de ${totalItems} avaliados${corrections ? " · " + issues : ""}`;
+}
+
+export function setChecklistResult(items: ChecklistItem[], itemId: number, result: ChecklistResult, subItemId?: string) {
+  return items.map(item => {
     if (item.id !== itemId) return item;
-
-    const newChecked = !item.checked;
-
-    if (item.subItems) {
-      return {
-        ...item,
-        checked: newChecked,
-        subItems: item.subItems.map((subItem) => ({
-          ...subItem,
-          checked: newChecked,
-        })),
-      };
-    }
-
-    return {
-      ...item,
-      checked: newChecked,
-    };
-  });
-}
-
-export function toggleChecklistSubItem(
-  items: ChecklistItem[],
-  itemId: number,
-  subItemId: string,
-) {
-  return items.map((item) => {
-    if (item.id !== itemId || !item.subItems) return item;
-
-    const updatedSubItems = item.subItems.map((subItem) =>
-      subItem.id === subItemId
-        ? { ...subItem, checked: !subItem.checked }
-        : subItem,
-    );
-
-    return {
-      ...item,
-      subItems: updatedSubItems,
-      checked: updatedSubItems.every((subItem) => subItem.checked),
-    };
-  });
-}
-
-export function toggleChecklistCategory(
-  items: ChecklistItem[],
-  category: ChecklistCategory,
-) {
-  const categoryItems = items.filter(
-    (item) => item.category === category,
-  );
-
-  const allChecked = categoryItems.every((item) => item.checked);
-
-  return items.map((item) => {
-    if (item.category !== category) return item;
-
-    if (item.subItems) {
-      return {
-        ...item,
-        checked: !allChecked,
-        subItems: item.subItems.map((subItem) => ({
-          ...subItem,
-          checked: !allChecked,
-        })),
-      };
-    }
-
-    return {
-      ...item,
-      checked: !allChecked,
-    };
+    if (!item.subItems?.length) return { ...item, result };
+    return { ...item, subItems: item.subItems.map(sub => sub.id === subItemId ? { ...sub, result } : sub) };
   });
 }
 
@@ -173,10 +99,10 @@ export function reconcileChecklistItems(previous: ChecklistItem[], next: Checkli
     if (item.subItems?.length) {
       const subItems = item.subItems.map((subItem) => ({
         ...subItem,
-        checked: existing.subItems?.find((candidate) => candidate.id === subItem.id && candidate.text === subItem.text)?.checked ?? false,
+        result: existing.subItems?.find((candidate) => candidate.id === subItem.id && candidate.text === subItem.text)?.result ?? "Não avaliado",
       }));
-      return { ...item, subItems, checked: subItems.every((subItem) => subItem.checked) };
+      return { ...item, subItems };
     }
-    return { ...item, checked: existing.subItems?.length ? false : existing.checked };
+    return { ...item, result: existing.subItems?.length ? item.result : existing.result };
   });
 }

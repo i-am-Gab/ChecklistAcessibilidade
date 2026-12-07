@@ -9,6 +9,7 @@ import { BookOpen, Image, Share2 } from "lucide-react";
 import { Breadcrumb } from "../../components/ui/Breadcrumb/Breadcrumb";
 import type {
   ChecklistCategory,
+  ChecklistResult,
 } from "../../mocks/checklists.mock";
 import {
   checklistConfig,
@@ -21,9 +22,8 @@ import {
   getChecklistItemsByLayer,
   groupItemsByCategory,
   reconcileChecklistItems,
-  toggleChecklistCategory,
-  toggleChecklistItem,
-  toggleChecklistSubItem,
+  setChecklistResult,
+  reviewSummary,
 } from "./checklist.utils";
 import ChecklistCategorySection from "./Components/ChecklistCategorySection/ChecklistCategorySection";
 import ChecklistVariacoesModal from "./Components/ChecklistVariacoesModal/ChecklistVariacoesModal";
@@ -89,6 +89,8 @@ function ChecklistConteudo({ selection }: { selection: ChecklistSelection }) {
 
   const [initialDraft] = useState(() => readChecklistDraft(selection));
   const [storageAvailable, setStorageAvailable] = useState(initialDraft.available);
+  const [correctionsOnly, setCorrectionsOnly] = useState(false);
+  const filterButton = useRef<HTMLButtonElement>(null);
   const [showReset, setShowReset] = useState(false);
   const resetDialog = useModalDialog(showReset);
   const copyLinkButton = useRef<HTMLButtonElement>(null);
@@ -124,6 +126,7 @@ function ChecklistConteudo({ selection }: { selection: ChecklistSelection }) {
   const resetProgress = () => {
     const fresh = getChecklistItemsByLayer(currentLayer, variacaoTelaBusca, variacaoTelaVisualizacao);
     const saved = persistItems(fresh);
+    setCorrectionsOnly(false);
     didReset.current = true;
     setShowReset(false);
     announce(`Progresso reiniciado. ${saved ? "Rascunho atualizado neste navegador." : "Não foi possível salvar o rascunho neste navegador."}`);
@@ -142,7 +145,7 @@ function ChecklistConteudo({ selection }: { selection: ChecklistSelection }) {
 
   const itemsExibidos = Object.values(categoriasParaExibir).flat();
 
-  const { totalItems, completedItems, progress } =
+  const { totalItems, completedItems, progress, passed, corrections, applicable, compliance } =
     calculateProgress(itemsExibidos);
   const canResetProgress = calculateProgress(items).completedItems > 0;
 
@@ -152,7 +155,8 @@ function ChecklistConteudo({ selection }: { selection: ChecklistSelection }) {
     const saved = persistItems(next);
     const visible = Object.values(filterCategories(groupItemsByCategory(next), categoriasPreservadas)).flat();
     const result = calculateProgress(visible);
-    announce(`${result.completedItems} de ${result.totalItems} itens concluídos. ${result.progress === 100 ? "Checklist concluído." : `${result.progress}% concluído.`}${saved ? "" : " Não foi possível salvar o rascunho neste navegador."}`);
+    announce(`${reviewSummary(result)}. ${result.progress}% revisado.${saved ? "" : " Não foi possível salvar o rascunho neste navegador."}`);
+
   };
 
   const previewVariation = (type: "Busca" | "Visualização", value: string) => {
@@ -168,7 +172,7 @@ function ChecklistConteudo({ selection }: { selection: ChecklistSelection }) {
     const { lost } = previewVariation(type, value);
     return lost > 0
       ? `${lost === 1 ? "Uma marcação será removida porque o requisito não existe" : `${lost} marcações serão removidas porque os requisitos não existem`} nesta variação. As demais marcações serão preservadas.`
-      : "As marcações dos requisitos que continuarem na tela serão preservadas. Requisitos novos começam desmarcados.";
+      : "As marcações dos requisitos que continuarem na tela serão preservadas. Requisitos novos começam como não avaliados.";
   };
   const applyVariation = (type: "Busca" | "Visualização", value: string) => {
     const { next, lost } = previewVariation(type, value);
@@ -181,21 +185,9 @@ function ChecklistConteudo({ selection }: { selection: ChecklistSelection }) {
     announce(`Variação aplicada: ${value}. ${lost > 0 ? `${lost} marcações removidas de requisitos que saíram do checklist.` : "Marcações preservadas."}${saved ? "" : " O rascunho está disponível apenas enquanto o site permanecer aberto."}`);
   };
 
-  const handleToggleItem = (itemId: number) => {
-    updateProgress(toggleChecklistItem(items, itemId));
-  };
-
-  const handleToggleSubItem = (
-    itemId: number,
-    subItemId: string,
-  ) => {
-    updateProgress(toggleChecklistSubItem(items, itemId, subItemId));
-  };
-
-  const handleToggleCategory = (
-    category: ChecklistCategory,
-  ) => {
-    updateProgress(toggleChecklistCategory(items, category));
+  const handleResult = (itemId: number, result: ChecklistResult, subItemId?: string) => {
+    updateProgress(setChecklistResult(items, itemId, result, subItemId));
+    if (correctionsOnly && result !== "Precisa de correção") filterButton.current?.focus();
   };
 
   const handleOpenVariations = (
@@ -309,16 +301,16 @@ function ChecklistConteudo({ selection }: { selection: ChecklistSelection }) {
           <div className={styles.progressHeader}>
             <div>
               <h2 className={styles.progressTitle}>
-                Itens atendidos
+                Progresso da revisão
               </h2>
             </div>
 
             <div className={styles.progressValue}>
-              {progress}% Concluído
+              {progress}% revisado
             </div>
           </div>
 
-          <div className={styles.progressBarBackground} role="progressbar" aria-label="Progresso do checklist" aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress} aria-valuetext={`${completedItems} de ${totalItems} itens concluídos`}>
+          <div className={styles.progressBarBackground} role="progressbar" aria-label="Progresso do checklist" aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress} aria-valuetext={`${completedItems} de ${totalItems} itens avaliados`}>
             <div
               className={styles.progressBarFill}
               style={{ width: `${progress}%` }}
@@ -327,7 +319,7 @@ function ChecklistConteudo({ selection }: { selection: ChecklistSelection }) {
 
           <div className={styles.progressFooter}>
             <span>
-              {completedItems} DE {totalItems} ITENS CONCLUÍDOS
+              {completedItems} de {totalItems} avaliados
             </span>
             <div className={styles.draftActions}>
               <button type="button" ref={shareLinkButton} onClick={shareLink} aria-busy={linkFeedback?.action === "share" && linkFeedback.status === "pending"} aria-describedby={toastFeedback?.action === "share" ? "feedback-link" : undefined}>
@@ -339,7 +331,13 @@ function ChecklistConteudo({ selection }: { selection: ChecklistSelection }) {
               <button type="button" className={styles.restartButton} onClick={() => setShowReset(true)} disabled={!canResetProgress} aria-describedby={!canResetProgress ? "ajuda-reiniciar" : undefined}>Reiniciar progresso</button>
             </div>
           </div>
-          {!canResetProgress && <p id="ajuda-reiniciar" className={styles.resetHelp}>Marque pelo menos um item para habilitar o reinício do progresso.</p>}
+          <p>{compliance === null ? "Sem itens aplicáveis avaliados" : `Atendimento: ${passed} de ${applicable} aplicáveis avaliados (${compliance}%)`}</p>
+          <button type="button" ref={filterButton} className={styles.secondaryActionButton} aria-pressed={correctionsOnly}
+            onClick={() => setCorrectionsOnly(current => !current)}>
+            Mostrar apenas itens que precisam de correção ({corrections})
+          </button>
+          {correctionsOnly && corrections === 0 && <p>Nenhum item precisa de correção nas categorias selecionadas.</p>}
+          {!canResetProgress && <p id="ajuda-reiniciar" className={styles.resetHelp}>Avalie pelo menos um item para habilitar o reinício do progresso.</p>}
           <p className={styles.draftHelp}>
             {storageAvailable
               ? "Seu progresso fica salvo neste navegador para esta camada e cenário. O link compartilha a personalização e as variações, sem suas marcações."
@@ -385,9 +383,8 @@ function ChecklistConteudo({ selection }: { selection: ChecklistSelection }) {
                 categoryItems={categoryItems}
                 layerId={currentLayer}
                 imageUrls={imageUrls}
-                onToggleCategory={handleToggleCategory}
-                onToggleItem={handleToggleItem}
-                onToggleSubItem={handleToggleSubItem}
+                correctionsOnly={correctionsOnly}
+                onResult={handleResult}
                 onOpenVariations={handleOpenVariations}
                 renderTextWithColorIndicator={
                   renderTextWithColorIndicator

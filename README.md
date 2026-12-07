@@ -1,6 +1,6 @@
 # Checklist de Acessibilidade
 
-Aplicação web em português para apoiar a revisão de acessibilidade de interfaces. Permite selecionar categorias, montar checklists personalizados e acompanhar o progresso dos itens atendidos.
+Aplicação web em português para apoiar a revisão de acessibilidade de interfaces. Permite selecionar categorias, montar checklists personalizados e acompanhar o progresso da revisão e os itens que precisam de correção.
 
 O projeto reúne orientações para quem desenvolve, projeta ou revisa interfaces, organizando a avaliação em etapas que abrangem conteúdo, componentes e navegação.
 
@@ -10,7 +10,7 @@ O projeto reúne orientações para quem desenvolve, projeta ou revisa interface
 - Personalização do checklist por categorias.
 - Escolha do tipo de tela na camada 01: Busca, Cadastro, Edição, Visualização ou Outras Telas.
 - Personalização por grupos de itens obrigatórios, comuns e demais itens, com resumo da seleção e opção de resetar.
-- Marcação de itens, subitens e categorias completas.
+- Resultado por item ou subitem nas três camadas, com resumo por categoria e filtro de correções.
 - Acompanhamento do progresso dos itens exibidos.
 - Salvamento automático do progresso neste navegador, separado por camada e cenário, com confirmação para reiniciar.
 - Links que preservam o cenário, as categorias e as variações do checklist.
@@ -27,7 +27,7 @@ As orientações estão divididas em três camadas:
 | 2 — Padronização e Componentização | Construção de componentes, formulários, estados e interações. |
 | 3 — Navegação | Navegação por teclado, ordem e gestão de foco e interação com tecnologias assistivas. |
 
-Em cada camada, é possível escolher as categorias que serão avaliadas, marcar itens e subitens e visualizar o percentual de conclusão. Os checklists também oferecem referências complementares e, quando disponíveis, imagens de apoio e variações de telas de busca e visualização.
+Em cada camada, é possível escolher as categorias que serão avaliadas, avaliar itens e subitens. Cada verificação começa em **Não avaliado** e pode receber **Atende**, **Precisa de correção** ou **Não se aplica**. Itens com subitens exibem um resumo. O progresso conta os resultados registrados entre as verificações das categorias selecionadas. O atendimento divide os que atendem pela soma dos que atendem e dos que precisam de correção. Os checklists também oferecem referências complementares e, quando disponíveis, imagens de apoio e variações de telas de busca e visualização.
 
 As categorias são definidas em um catálogo único em `src/data/categories.ts`, com identificadores fixos independentes dos títulos. O conteúdo dos requisitos permanece em `src/mocks/checklists.mock.ts`.
 
@@ -35,7 +35,7 @@ O progresso é salvo no armazenamento local do navegador por camada e cenário. 
 
 O botão **Compartilhar** abre as opções do dispositivo quando o navegador oferece esse recurso; quando não é possível, disponibiliza o link por cópia. O botão **Copiar link** permanece como alternativa. As confirmações aparecem no canto da tela por seis segundos, com contagem regressiva, pausa durante a interação e opção de fechar. Também são anunciadas para leitores de tela. O cenário, os filtros e as variações fazem parte da URL; as marcações pessoais ficam no navegador e não fazem parte do link.
 
-Na camada 01, o fluxo é **selecionar tipo de tela → personalizar elementos → gerar checklist**. A classificação por tela fica em `src/pages/PersonalizarCamada/tiposTela.config.ts`: apenas os obrigatórios são pré-selecionados, e os demais começam desmarcados. Cadastro, Edição e Visualização compartilham as mesmas regras. Categorias não classificadas como obrigatórias ou comuns aparecem em “Demais Itens”. A opção de resetar restaura a seleção inicial do tipo de tela.
+Na camada 01, o fluxo é **selecionar tipo de tela → personalizar elementos → gerar checklist**. A classificação por tela fica em `src/pages/PersonalizarCamada/tiposTela.config.ts`. Apenas os itens obrigatórios são pré-selecionados. Cadastro e Edição compartilham a seleção inicial voltada a formulários. Visualização começa com Linguagem, Qualidade Textual, Tipografia, Links e Estrutura do Documento. Se a tela tiver formulários ou upload de arquivos, essas categorias podem ser marcadas em “Itens Comuns”. Categorias não classificadas como obrigatórias ou comuns aparecem em “Demais Itens”. A opção de resetar restaura a seleção inicial do tipo de tela.
 
 ## Tecnologias
 

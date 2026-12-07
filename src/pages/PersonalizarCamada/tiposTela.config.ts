@@ -49,7 +49,11 @@ export const tiposTela: TipoTela[] = [
   {
     id: "visualizacao", nome: "Tela de Visualização", cenario: "Visualização",
     descricao: "Exibição de informações, detalhes e leitura de dados.",
-    obrigatorios: [...obrigatoriosFormulario], comuns: [...comunsFormulario],
+    obrigatorios: ["linguagem", "qualidade-textual", "tipografia", "links", "estrutura-documento"],
+    comuns: [
+      "imagens", "tabelas-graficos", "arquivos", "percepcao-visual", "uso-mobile",
+      "formularios", "upload-arquivos",
+    ],
   },
   {
     id: "outras", nome: "Outras Telas", cenario: "Outras Telas",
